@@ -1105,7 +1105,7 @@ function printList(){const p=P(),R=calc(p),grp=[...compList(p).filter(c=>c.activ
 <script>
 'use strict';
 // START: wczytanie stanu (IndexedDB / migracja v1 / lista startowa), pierwszy render, kontrola nowej wersji.
-const VER='20261227.1749'; // build.py wpisuje RRRRMMDD.GGMM
+const VER='20261227.1812'; // build.py wpisuje RRRRMMDD.GGMM
 (async()=>{await loadState();
  const dl=document.createElement('datalist');dl.id='catl';dl.innerHTML=[...new Set(CAT.map(c=>c.n).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join('');document.body.append(dl);
  render();let wasM=isMobile();addEventListener('resize',()=>{if(isMobile()!==wasM){wasM=isMobile();render()}else document.documentElement.style.setProperty('--th',($('#top').offsetHeight+$('#info').offsetHeight)+'px')});
