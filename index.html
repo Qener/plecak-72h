@@ -71,7 +71,7 @@ aside{background:var(--pan);border-radius:18px;padding:20px}
 </style>
 <main id="pack"><section>
 <div class="row sp ttl"><h1>Zasobnik 987B/MON</h1><div id="stats"></div><div class="seg" role="group" aria-label="Widok"><button data-a="cut" data-v="0">Przód</button><button data-a="cut" data-v="1">Przekrój</button></div></div>
-<div id="stage" title="Przeciągnij sakwę, mały plecak albo pokrowiec na plecak, żeby go założyć, a z plecaka na bok, żeby zdjąć. Rzeczy przeciągasz tak samo: na telefonie chwyć za ikonę albo przytrzymaj nazwę. Stuknięcie w część pokazuje ją w panelu z przyciskiem Przypnij lub Zdejmij. Dwuklik otwiera zawartość albo szczegóły."><div id="kit"></div><div class="hud tl" id="h1"></div><div class="hud tr" id="h2"></div><div class="hud bl" id="h3"></div><div class="hud br" id="h4"></div><div id="xh" hidden><i class="xv"></i><i class="xh"></i><b></b></div></div></section><div class="col t-stg" id="col"><div class="tabs seg" role="tablist"><button data-a="ptab" data-v="side" id="tb1"></button><button data-a="ptab" data-v="stg" data-drop="X" id="tb2"></button></div><aside id="side"></aside><aside id="stg" data-drop="X"></aside></div></main>
+<div id="stage" title="Przeciągnij sakwę, mały plecak albo pokrowiec na plecak, żeby go założyć, a z plecaka na bok, żeby zdjąć. Rzeczy przeciągasz tak samo: na telefonie chwyć za ikonę albo przytrzymaj nazwę. Stuknięcie w część pokazuje ją w panelu z przyciskiem Przypnij lub Zdejmij. Dwuklik otwiera zawartość albo szczegóły."><div id="kit"></div><div class="hud tl" id="h1"></div><div class="hud tr" id="h2"></div><div class="hud bl" id="h3"></div><div class="hud br" id="h4"></div><div id="xh" hidden><i class="xv"></i><i class="xh"></i><b></b></div></div></section><div class="col t-stg" id="col"><div class="tabs seg" role="tablist"><button data-a="ptab" data-v="side" id="tb1"></button><button data-a="ptab" data-v="stg" data-drop="X" id="tb2"></button><button data-a="sheet" class="shv" aria-label="Zwiń lub rozwiń panel"></button></div><aside id="side"></aside><aside id="stg" data-drop="X"></aside></div></main>
 
 <style>
 .tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin:16px 0}
@@ -252,6 +252,28 @@ dialog{background:#121811}dialog .f{font-size:11px;color:#cfe9b4;letter-spacing:
 dialog .f input,dialog .f select,dialog .f textarea,dialog .dims input{background:#070906;border:1px solid #56684a;color:#f4f7ee}
 dialog input::placeholder,dialog textarea::placeholder{color:#7f8c72}dialog .chk,dialog .opt{color:#f4f7ee}dialog select option{background:#121811;color:#f4f7ee}
 @media(pointer:coarse){dialog .f{font-size:12px}}
+/* Telefon (≤900 px): scena na cały ekran, reszta pływa nad nią. U góry: odczyt masy i wody, przełącznik widoku.
+   Na dole: panel z zakładkami (zwijany). Etykiety stref i części tylko przy wybranej. */
+@media(max-width:900px){
+ body.pk #pack{display:block;position:relative;padding:0;height:calc(100dvh - var(--hh,40px))}
+ body.pk #pack>section{position:absolute;inset:0}body.pk #stage{position:absolute;inset:0;margin:0;border:0;border-radius:0;height:auto}
+ body.pk .ttl{position:absolute;top:6px;right:8px;z-index:6}body.pk .ttl h1,body.pk .ttl #stats{display:none}
+ body.pk .ttl .seg{background:#0d110cd0;padding:2px}body.pk .ttl .seg button{min-height:28px;font:11px "Share Tech Mono",monospace;text-transform:uppercase;padding:2px 8px}
+ .hud.tl{top:12px;left:10px;font-size:11px;background:#0d110cb0;padding:3px 8px;border:1px solid #9be56433}.hud.tr,.hud.bl,.hud.br{display:none}
+ body.pk .col{position:absolute;left:6px;right:6px;bottom:6px;z-index:6;display:flex;flex-direction:column;gap:0;background:#0d110cec;border:1px solid #9be5644d;border-radius:10px;box-shadow:0 -4px 24px #000c;backdrop-filter:blur(6px);overflow:hidden}
+ body.pk .col.open{height:44%}body.pk .col:not(.open) aside{display:none!important}
+ body.pk .col aside{flex:1;border:0;border-radius:0;background:none;padding:6px 8px}body.pk .col aside::before{display:none}
+ .tabs{display:flex;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:3px;background:none}.tabs button{min-height:34px}
+ .tabs .shv{flex:none;width:38px}.tabs .shv::before{content:'▾'}.col:not(.open) .tabs .shv::before{content:'▴'}.col:not(.open) .tabs{border-bottom:0}
+ body.pk aside .ft,body.pk aside .tip{display:none!important}body.pk .col .lst{margin-top:4px!important}
+ body.pk aside .row:has([data-a=dock]){margin:2px 0 4px!important;font-size:12px}
+ body.pk aside .it{padding:1px 0}body.pk aside .it .g{width:30px}body.pk aside .it .n b{font-size:12.5px}body.pk aside .it small{font-size:11px}
+ #kit .z>.lb,#kit .dp .lb,.slot span{display:none}#kit .z[aria-pressed=true]>.lb,#kit .dp[aria-pressed=true] .lb{display:block;font-size:10px;padding:1px 6px}
+ #selbar{top:calc(var(--hh,40px) + 44px);bottom:auto;padding:5px 6px;gap:5px}#selbar button,#selbar select{min-height:30px;font-size:12px;padding:2px 8px}
+ body.pk #toast{bottom:auto;top:calc(var(--hh,40px) + 44px)}body.hasbar.pk #toast{top:calc(var(--hh,40px) + 96px)}
+ nav button{min-height:38px;font-size:11px}
+ .tabs button{line-height:1.15;padding:3px 6px}.tabs button small{display:block;font-size:9.5px;color:var(--mut);letter-spacing:.02em}
+ body.pk #toast{font-size:11px;padding:3px 4px 3px 10px;max-width:calc(100vw - 120px);left:auto;right:8px;transform:none;top:calc(var(--hh,40px) + 44px)}body.pk #toast button{min-height:28px;font-size:11px}}
 @media(pointer:coarse){dialog .f input,dialog .f select{font-size:15px;min-height:36px}dialog button{min-height:36px;font-size:13px}}
 </style>
 <dialog id="dlg" aria-label="Okno"></dialog><div id="selbar" role="toolbar" aria-label="Zaznaczone rzeczy" hidden></div><datalist id="catl"></datalist><div id="toast" role="status" hidden><span></span><button data-a="undo">Cofnij</button></div>
@@ -426,7 +448,7 @@ const local=()=>{try{localStorage.setItem(KEY,JSON.stringify({s:S,dirty,base}))}
 async function push(){if(!ref||!ready||busy||!dirty)return;busy=true;const t=S.ts;try{await ref.set(JSON.parse(JSON.stringify(S)));base=t;if(S.ts===t)dirty=false;local()}catch{}busy=false;if(dirty&&S.ts!==t)push()}
 function save(){S.ts=Date.now();dirty=true;local();clearTimeout(tm);tm=setTimeout(push,600);render()}
 function act(msg,fn){undo.push(JSON.stringify(S));if(undo.length>30)undo.shift();fn();save();if(msg)toast(msg,1)}
-function toast(m,u){const tb=$('#toast button');tb.dataset.a='undo';tb.textContent='Cofnij';$('#toast span').textContent='▶ '+m;$('#toast button').hidden=!u;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,6000)}
+function toast(m,u){const tb=$('#toast button');tb.dataset.a='undo';tb.textContent='Cofnij';$('#toast span').textContent='▶ '+m;$('#toast button').hidden=!u;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,innerWidth<=900?3500:6000)}
 
 const on=i=>!i.v||i.v.includes(S.vr),live=()=>S.items.filter(on),at=l=>live().filter(i=>i.loc===l);
 const w=i=>i.g*i.q,sum=(a,fn)=>a.reduce((t,i)=>t+fn(i),0),lw=l=>sum(at(l),w),lv=l=>sum(at(l),i=>(i.vol||0)*i.q)+(l==='G'&&S.parts.C===2?CV:0);
@@ -473,10 +495,12 @@ const sbox=l=>{const p=SP[l],[x,y,k]=p[G0.lay];return[x,y,p.bb[2]*k,p.bb[3]*k]};
 const sart=(l,u)=>{const p=SP[l],k=p[G0.lay][2],n=p.img;return l==='C'?'<i class="bun"></i>':`<img src="${IMG[n]}" alt="" style="left:${-p.bb[0]*k*u}px;top:${-p.bb[1]*k*u}px;width:${p.fr[0]*k*u}px;height:${p.fr[1]*k*u}px">`};
 const onBag=l=>l==='C'?S.parts.C>0:l==='S'?S.parts.S===1:has(l);
 function stage(){
- const s=$('#stage'),W0=1122,H0=1398,lay=s.clientWidth/s.clientHeight>1.05?'w':'n',[X0,W,H]=lay==='w'?[-420,1920,1398]:[-100,1322,1920];
- const u=Math.max(.05,Math.min((s.clientWidth-14)/W,(s.clientHeight-(lay==='w'?44:14))/H));G0={u,X0,lay};
+ // Telefon: scena na cały ekran, a plecak mieści się w wolnym pasie między górnymi odczytami a pływającym panelem.
+ const s=$('#stage'),W0=1122,H0=1398,ph=innerWidth<=900,top=ph?40:0,bot=ph?$('#col').offsetHeight+14:0,ah=Math.max(120,s.clientHeight-top-bot),aw=s.clientWidth-14;
+ const uw=Math.min(aw/1920,(ah-(ph?8:44))/1398),un=Math.min(aw/1322,(ah-8)/1920),lay=uw>=un?'w':'n',[X0,W,H]=lay==='w'?[-420,1920,1398]:[-100,1322,1920];
+ const u=Math.max(.05,lay==='w'?uw:un);G0={u,X0,lay};
  const box=(x,y,a,b)=>`left:${(x-X0)*u}px;top:${y*u}px;width:${a*u}px;height:${b*u}px`,nar=lay==='n';
- const k=$('#kit');k.className=cut?'cut':'';k.style.cssText=`width:${W*u}px;height:${H*u}px;margin:${-H*u/2}px 0 0 ${-W*u/2}px`;
+ const k=$('#kit');k.className=cut?'cut':'';k.style.cssText=`width:${W*u}px;height:${H*u}px;margin:${-H*u/2}px 0 0 ${-W*u/2}px;top:${top+ah/2}px`;
  const im=(n,b,st='')=>`<img src="${IMG[n]}" alt="" style="${box(...b)};${st}">`,full=[0,0,W0,H0],sm=S.parts.S,sf=sm===1&&!cut,sx=[346,570,430,589];
  const zone=l=>{const b=l==='S'?(sf?sx:sbox('S')):Z[l],a=at(l),nr=l==='L'||l==='R',mx=nr?4:l==='S'?6:8,c=(nr?112:l==='S'?125:135)*u,pc=Math.min(100,lv(l)/CAP[l]*100);
   const dp='LRS'.includes(l)?l:S.parts.C===1?'C':'';
@@ -492,7 +516,7 @@ function stage(){
 const chosen=new Set();
 function bar(){for(const id of chosen)if(!by(id))chosen.delete(id);const b=$('#selbar'),n=chosen.size;b.hidden=!n;document.body.classList.toggle('hasbar',!!n);if(!n)return;
  b.innerHTML=`<b>Zaznaczone: ${n}</b><span class="m hint2">Przeciągnij albo dotknij część plecaka</span><select data-c="mvto" aria-label="Przenieś zaznaczone"><option value="">Przenieś do…</option>${['K','G','L','R','D','S','B','X'].map(l=>`<option value="${l}">${LOC[l]}</option>`).join('')}</select><button data-a="selpk">Spakowane</button><button data-a="seldel" class="warn">Usuń</button><button data-a="selnone">Odznacz</button>`}
-let flash=new Set(),ft,ptab='stg';
+let flash=new Set(),ft,ptab='stg',sheet=1;
 function moveTo(ids,l){const a=ids.map(by).filter(Boolean);if(!a.length||!LOC[l])return;flash=new Set(ids);clearTimeout(ft);ft=setTimeout(()=>{flash=new Set();$$('.it.fl').forEach(r=>r.classList.remove('fl'))},1400);
  act(`${a.length>1?'Przeniesiono rzeczy: '+a.length:'Przeniesiono: '+a[0].n} → ${LOC[l]}`,()=>a.forEach(i=>{i.loc=l;if('KGDLR'.includes(l))i.home=l}));chosen.clear();bar();
  if(CAP[l]&&lv(l)>CAP[l])toast(over(l)+' Część rzeczy może się nie zmieścić.',1)}
@@ -597,7 +621,7 @@ function quick(txt,l){const p=mk(txt,1);if(p.no.length)toast('Zostaw w domu: '+p
  act('Dodano: '+p.items.map(i=>i.n).join(', '),()=>p.items.forEach(i=>{i.home=i.loc==='X'||i.loc==='B'?i.home:i.loc;i.loc=l;delete i.li;S.items.push(fill(i))}));
  setTimeout(()=>$(`form[data-f=qa][data-l="${l}"] input`)?.focus(),0)}
 
-const VER='20261227.1647'; // build.py wpisuje datę i skrót wersji
+const VER='20261227.1700'; // build.py wpisuje datę i skrót wersji
 // Podgląd zdarzeń dotyku: adres z ?dbg pokazuje ostatnie zdarzenia i błędy (diagnoza na telefonie).
 if(/[?&]dbg/.test(location.search)){const L=[],box=document.createElement('pre');box.style.cssText='position:fixed;left:4px;bottom:4px;z-index:99;max-width:96vw;margin:0;padding:6px;font:10px/1.3 monospace;background:#000c;color:#9be564;pointer-events:none;white-space:pre-wrap';document.body.append(box);
  const lg=t=>{L.push(new Date().toLocaleTimeString('pl-PL')+' '+t);L.splice(0,L.length-14);box.textContent='v '+VER+'\n'+L.join('\n')};
@@ -607,6 +631,7 @@ if(/[?&]dbg/.test(location.search)){const L=[],box=document.createElement('pre')
 // Odczyty HUD na scenie i w pasku: zegar, stan sieci, masa, woda, tryb. Celownik za kursorem (tylko mysz).
 const clk=()=>new Date().toLocaleTimeString('pl-PL');
 function hud(P,wat,tot,pct){const W=H2O(S,P),mode=cut?'PRZEKRÓJ':'PRZÓD';
+ if(innerWidth<=900){$('#h1').innerHTML=`<i class="dot"></i>${f(tot/1000)} KG${pct?` · ${f(pct,0)}%`:''} · <span class="${wat<W.carry-.05?'warn':''}">H2O ${f(wat)}/${f(W.carry)} L</span>`;return}
  $('#h1').innerHTML=`<i class="dot"></i>987B/MON · ${mode}<br>SEKCJA: ${LOC[sel].toUpperCase()}`;
  $('#h3').innerHTML=`MASA ${f(tot/1000)} KG${pct?` · OBC ${f(pct,0)}%`:''}<br>CZĘŚCI ${['L','R'].filter(has).length+(S.parts.S===1?1:0)}/3 · POKROWIEC ${['—','ZAŁ.','SCH.'][S.parts.C]}`;
  $('#h4').innerHTML=`<span class="${wat<W.carry-.05?'warn':''}">H2O ${f(wat)}/${f(W.carry)} L</span><br>POZA: ${at('X').length}`}
@@ -629,11 +654,12 @@ function render(){
  $('#stats').innerHTML=`<div><b>${f(tot/1000)} kg</b><small>${sep()?'duży plecak':'masa z planu'}</small></div>${sep()?`<div><b>${f(sep()/1000)} kg</b><small>mały plecak osobno</small></div>`:''}<div><b class="${wat<H2O(S,P).carry-.05?'warn':''}">${f(wat)} z ${f(H2O(S,P).carry)} l</b><small>wody</small></div><div><b>${f(cal/S.days,0)}</b><small>kcal na dzień</small></div>${pct?`<div><b class="${pct>30?'warn':''}">${f(pct,0)}%</b><small>masy ciała</small></div>`:''}`;
  const a=at(sel);
  const off=sel in S.parts&&(sel==='S'?!S.parts.S:!has(sel)),xs=at('X');$('#side').dataset.drop=sel;
- $('#side').innerHTML=`<div class="row sp ph"><h2>${LOC[sel]}</h2><b>${kg(lw(sel))}</b></div>${sel in S.parts?`<div class="row" style="margin-top:8px">${off?`<span class="warn" style="flex:1">Leży obok plecaka, nie jest zabrana.</span><button class="p" data-a="dock" data-v="${sel}" data-m="1">Przypnij do plecaka</button>`:`<span class="m" style="flex:1">${sel==='S'&&S.parts.S===2?'Niesiony osobno.':'Na plecaku.'}</span><button data-a="dock" data-v="${sel}" data-m="0">Zdejmij, połóż obok</button>`}</div>`:''}<p class="m tip" style="margin:8px 0 4px">${TIP[sel]}</p><p class="m ${lv(sel)>CAP[sel]?'warn':''}" style="margin-bottom:14px">Zajęte ok. ${f(lv(sel))} z ${CAP[sel]} l</p>${qa(sel)}<div class="lst" style="margin-top:8px">${a.map(row).join('')||'<p class="m">Pusto. Przeciągnij tu rzeczy albo dodaj nową.</p>'}</div><div class="bar"><i style="width:${a.length?a.filter(i=>i.on).length/a.length*100:0}%"></i></div><div class="row sp" style="flex-wrap:wrap;gap:8px"><small>Spakowane ${a.filter(i=>i.on).length} z ${a.length}</small><span class="row" style="flex-wrap:wrap">${a.length?`<button data-a="selall" data-v="${sel}">Zaznacz wszystko</button>`:''}<button data-a="inside" data-v="${sel}">Szczegóły</button><button data-a="add" data-v="${sel}">Nowa rzecz</button></span></div>`;
+ $('#side').innerHTML=`<div class="row sp ph"><h2>${LOC[sel]}</h2><b>${kg(lw(sel))}</b></div>${sel in S.parts?`<div class="row" style="margin-top:8px">${off?`<span class="warn" style="flex:1">Leży obok, niezabrana.</span><button class="p" data-a="dock" data-v="${sel}" data-m="1">Przypnij do plecaka</button>`:`<span class="m" style="flex:1">${sel==='S'&&S.parts.S===2?'Niesiony osobno.':'Na plecaku.'}</span><button data-a="dock" data-v="${sel}" data-m="0">Zdejmij, połóż obok</button>`}</div>`:''}<p class="m tip" style="margin:8px 0 4px">${TIP[sel]}</p><p class="m tip ${lv(sel)>CAP[sel]?'warn':''}" style="margin-bottom:14px">Zajęte ok. ${f(lv(sel))} z ${CAP[sel]} l</p>${qa(sel)}<div class="lst" style="margin-top:8px">${a.map(row).join('')||'<p class="m">Pusto. Przeciągnij tu rzeczy.</p>'}</div><div class="bar ft"><i style="width:${a.length?a.filter(i=>i.on).length/a.length*100:0}%"></i></div><div class="row sp ft" style="flex-wrap:wrap;gap:8px"><small>Spakowane ${a.filter(i=>i.on).length} z ${a.length}</small><span class="row" style="flex-wrap:wrap">${a.length?`<button data-a="selall" data-v="${sel}">Zaznacz wszystko</button>`:''}<button data-a="inside" data-v="${sel}">Szczegóły</button><button data-a="add" data-v="${sel}">Nowa rzecz</button></span></div>`;
  $('#stg').innerHTML=`<div class="row sp ph"><h2>Poza plecakiem</h2><b>${kg(lw('X'))}</b></div><p class="m tip" style="margin:6px 0 10px">${xs.length?'Przeciągnij rzeczy na plecak albo zaznacz kilka i dotknij część plecaka.':'Tu odkładasz rzeczy wyjęte z plecaka.'}</p>${qa('X')}${xs.length?`<div class="row acts" style="margin:10px 0;flex-wrap:wrap"><button data-a="selall" data-v="X">Zaznacz wszystko</button><button class="p" data-a="autox">Rozmieść automatycznie</button></div>`:''}<div class="lst">${xs.map(row).join('')}</div>`;
+ document.body.classList.toggle('pk',view==='pack');$('#col').className='col t-'+ptab+(sheet?' open':'');
  stage();bar();hud(P,wat,tot,pct);
- document.body.classList.toggle('pk',view==='pack');$('#col').className='col t-'+ptab;$('#tb1').dataset.drop=sel;$('#tb1').setAttribute('aria-pressed',ptab==='side');$('#tb2').setAttribute('aria-pressed',ptab==='stg');
- $('#tb1').textContent=`${LOC[sel]} · ${kg(lw(sel))}`;$('#tb2').textContent=`Poza plecakiem · ${at('X').length}`;
+$('#tb1').dataset.drop=sel;$('#tb1').setAttribute('aria-pressed',ptab==='side');$('#tb2').setAttribute('aria-pressed',ptab==='stg');
+ $('#tb1').innerHTML=`${LOC[sel]}<small>${kg(lw(sel))} · ${f(lv(sel))}/${CAP[sel]} l</small>`;$('#tb2').innerHTML=`Poza plecakiem<small>${at('X').length} rzeczy · ${kg(lw('X'))}</small>`;
  const dn=pk.filter(i=>i.on);
  $('#prog').innerHTML=`<div class="bar" style="margin-top:16px"><i style="width:${pk.length?dn.length/pk.length*100:0}%"></i></div><p class="m">Spakowane ${dn.length} z ${pk.length}, ${f(sum(dn,w)/1000)} z ${f(sum(pk,w)/1000)} kg zawartości. Przy sobie ${at('B').filter(i=>i.on).length} z ${at('B').length}.</p>`;
  $('#var').innerHTML=Object.entries(VAR).map(([k,n])=>`<option value="${k}" ${k===S.vr?'selected':''}>${n}</option>`).join('');
@@ -740,8 +766,8 @@ ${[...locs(),'B','X'].map(card).join('')}
 const by=id=>S.items.find(i=>i.id===id);
 const A={view:b=>{view=b.dataset.v;render();scrollTo(0,0)},cut:b=>{cut=+b.dataset.v;render()},
  sel:b=>{if(Date.now()-noClk<350)return;const v=b.dataset.v,t=Date.now();if(tap.v===v&&t-tap.t<450){tap={};return inside(v)}tap={v,t};
-  sel=v;ptab='side';if(chosen.size)return moveTo([...chosen],v);render()},
- ptab:b=>{ptab=b.dataset.v;render()},
+  sel=v;ptab='side';sheet=1;if(chosen.size)return moveTo([...chosen],v);render()},
+ ptab:b=>{ptab=b.dataset.v;sheet=1;render()},sheet:()=>{sheet=!sheet;render()},
  it:b=>{if(Date.now()-noClk<350)return;const id=b.dataset.id,t=Date.now(),tg=()=>{chosen.has(id)?chosen.delete(id):chosen.add(id);$$(`.it[data-it="${CSS.escape(id)}"]`).forEach(r=>r.classList.toggle('sel',chosen.has(id)));bar()};
   tg();if(tap.v==='i'+id&&t-tap.t<450){tap={};return edit(by(id))}tap={v:'i'+id,t}},
  selall:b=>{const ids=at(b.dataset.v).map(i=>i.id),all=ids.every(id=>chosen.has(id));ids.forEach(id=>all?chosen.delete(id):chosen.add(id));render()},
