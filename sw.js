@@ -1,5 +1,5 @@
-const C='plecak72h-9d9c0aef';
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'])).then(()=>self.skipWaiting())));
+const C='plecak72h-ae6cc318';
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('plecak72h-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Strona: najpierw sieć (nowa wersja od razu), bez sieci z pamięci. Reszta: najpierw pamięć.
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);
