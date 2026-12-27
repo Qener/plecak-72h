@@ -1,4 +1,4 @@
-const C='plecak72h-d8977498';
+const C='plecak72h-3ee45d6f';
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('plecak72h-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Strona: najpierw sieć (nowa wersja od razu), bez sieci z pamięci. Reszta: najpierw pamięć.
