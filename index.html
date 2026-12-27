@@ -105,7 +105,7 @@ const GL={stove:'<path d="M7 9h10M8 9l-2-3M16 9l2-3M12 9V6M9 12h6v8H9zM12 9v3"/>
 const seed=()=>[
 ['Czołówka','Z blokadą włącznika',90,1,'K',8,{h:1,k:'light'}],['Radio kieszonkowe','Odbiornik FM',145,1,'K',9],['Mapa i kompas','Okolica i drogi zapasowe',85,1,'K',10,{h:1}],
 ['Zapas baterii','Do czołówki i radia',80,1,'K',11,{px:1}],['Gwizdek i zapalniczka','Dodatkowo odblask',40,1,'K',12,{h:1,k:'fire'}],['Notes i ołówek','Mały format',40,1,'K',13],
-['Czapka i cienkie rękawice','Na postój i noc',110,1,'K',6,{v:'t',h:1,k:'warm'}],['Czapka z daszkiem, krem UV i repelent','Na słońce i kleszcze',190,1,'K','sun',{v:'l',px:1,k:'warm'}],['Ciepła czapka i grube rękawice','Wełna lub polar',230,1,'K',6,{v:'z',h:1,k:'warm'}],
+['Czapka i cienkie rękawice','Na postój i noc',110,1,'K',6,{v:'t',h:1,k:'warm'}],['Czapka z daszkiem','Na słońce',80,1,'K','sun',{v:'l',h:1,k:'warm'}],['Krem UV i repelent','Na słońce i kleszcze',110,1,'K','sun',{v:'l',px:1}],['Ciepła czapka i grube rękawice','Wełna lub polar',230,1,'K',6,{v:'z',h:1,k:'warm'}],
 ['Racje żywnościowe','Jedna racja na dobę',700,3,'G',0,{kcal:2800,px:1}],['Woda pitna','Butelka PET 1 l',1030,2,'G',1,{ml:1000,px:1}],
 ['Kuchenka i kartusz 100 g','Tylko na zewnątrz lub przy dobrej wentylacji',290,1,'G','stove',{k:'stove'}],['Kubek metalowy','Ok. 0,5 l, można w nim gotować',110,1,'G','mug'],
 ['Odzież na zmianę','Zestaw dzienny i nocny',1100,1,'G',2],['Bluza ocieplająca','Polar lub sztuczne ocieplenie',400,1,'G',2,{v:'tz',k:'warm2'}],['Kurtka puchowa lub syntetyczna','Na postój, w worku wodoszczelnym',550,1,'G',2,{v:'z'}],
@@ -114,12 +114,12 @@ const seed=()=>[
 ['Zestaw naprawczy','Linka, taśma i opaski',90,1,'L',18],['Rękawice robocze','Ochrona dłoni',65,1,'L',15],['Łyżka i worki na odpady','Łyżka i 3 worki',50,1,'L','box'],
 ['Woda pitna','Butelka PET 1 l',1030,1,'R',1,{ml:1000,px:1}],
 ['Apteczka','Rozpisany skład, uzupełnij pod siebie',420,1,'R',19,{px:1,h:1,k:'aid',sub:['Opatrunek indywidualny','Gaza jałowa, 4 szt.','Bandaż elastyczny, 2 szt.','Bandaż dziany, 2 szt.','Chusta trójkątna','Plastry i paski do ran','Plaster na rolce','Rękawiczki nitrylowe, 2 pary','Maseczka do RKO','Nożyczki ratownicze','Pęseta do kleszczy','Środek do odkażania skóry','Opaska uciskowa (po przeszkoleniu)'].map(n=>({n,on:false}))}],
-['Leki osobiste','Zapas na 7 dni, jeśli potrzebujesz',60,1,'R',20,{px:1,h:1}],['Folia termiczna i FFP2','Folia NRC i 2 półmaski',40,1,'R',21,{h:1}],['Higiena osobista','Zestaw podróżny',140,1,'R',22],
+['Leki osobiste','Zapas na 7 dni, jeśli potrzebujesz',60,1,'R',20,{px:1,h:1}],['Folia termiczna i FFP2','Folia NRC i 2 półmaski',40,1,'R',21,{px:1,h:1}],['Higiena osobista','Zestaw podróżny',140,1,'R',22],
 ['Śpiwór letni','Komfort ok. 8°C',750,1,'D',23,{v:'l',k:'sleep'}],['Śpiwór','Komfort ok. 0°C',1100,1,'D',23,{v:'t',k:'sleep'}],['Śpiwór zimowy','Komfort ok. -10°C',1700,1,'D',23,{v:'z',k:'sleep'}],
 ['Mata izolacyjna','R ok. 4, z łatkami',550,1,'D',24],['Druga mata piankowa','Pod główną matę na mróz',350,1,'D',24,{v:'z'}],['Tarp z odciągami','3 × 3 m, 8 śledzi',700,1,'D',25,{k:'shelter'}],['Płachta pod matę','Ochrona od podłoża',100,1,'D',26],['Ogrzewacze chemiczne','6 szt. do rękawic i butów',240,1,'D','heat',{v:'z',px:1}],
 ['Dokumenty i gotówka','W szczelnym etui',0,1,'B',27],['Zaszyfrowany nośnik USB','Kopia dokumentów offline',0,1,'B',28],['Telefon i klucze','Mapy offline i kontakty',0,1,'B',29],['Buty i strój do marszu','Dopasowane do pogody',0,1,'B',30]
 ].map(([n,d,g,q,loc,ic,x],i)=>({id:'i'+i,n,d,g,q,loc,home:loc,ic,ml:0,kcal:0,px:0,v:'',h:0,k:'',exp:'',on:false,sub:[],...x}));
-const fresh=()=>({v:1,ts:0,vr:'t',days:3,body:0,wg:3,kg:2500,parts:{L:1,R:1,S:0},tare:{M:3000,L:250,R:250,S:800},items:seed()});
+const fresh=()=>({v:1,ts:0,vr:'t',days:3,body:0,wg:3,kg:2500,parts:{L:1,R:1,S:0},tare:{M:2860,L:250,R:250,S:460},items:seed()});
 
 let S,view='pack',cut=0,sel='G',undo=[],dirty=false,base=0,ref=null,ready=false,busy=false,tm,tt,dl=null;
 const KEY='plecak72h';
@@ -196,7 +196,8 @@ const fld=(id,n,v,x='')=>`<label class="f">${n}<input id="${id}" name="${id}" va
 const foot=(t,x='')=>`<div class="row sp"><span>${x}</span><span class="row"><button type="button" data-a="close">Anuluj</button><button class="p">${t}</button></span></div>`;
 function edit(i,l){const n=!i;i=i||{id:'',n:'',d:'',g:0,q:1,loc:l||'G',ml:0,kcal:0,exp:'',v:'',sub:[]};
  open(`<h2>${n?'Nowa rzecz':'Edycja'}</h2><form data-f="item" data-id="${esc(i.id)}">${fld('fn','Nazwa',i.n,'required maxlength="80"')}${fld('fd','Opis',i.d,'maxlength="120"')}
-<div class="two">${fld('fg','Masa sztuki w gramach',i.g,dec)}${fld('fq','Liczba sztuk',i.q,'type="number" min="1" step="1"')}<label class="f">Miejsce<select name="fl">${[...locs(),'B','X'].map(k=>`<option value="${k}" ${k===i.loc?'selected':''}>${LOC[k]}</option>`).join('')}</select></label>${fld('fe','Ważne do',i.exp,'type="date"')}${fld('fm','Woda w sztuce, ml',i.ml,dec)}${fld('fk','Kalorie w sztuce',i.kcal,dec)}</div>
+<div class="two">${fld('fg','Masa sztuki w gramach',i.g,dec)}${fld('fq','Liczba sztuk',i.q,'type="number" min="1" step="1"')}<label class="f">Miejsce<select name="fl">${[...locs(),'B','X'].map(k=>`<option value="${k}" ${k===i.loc?'selected':''}>${LOC[k]}</option>`).join('')}</select></label><label class="row" style="grid-column:1/-1;min-height:44px;color:var(--ink);font-size:16px"><input type="checkbox" id="fx" name="fx" ${i.px||i.exp?'checked':''}>Ma termin ważności</label><label class="f" id="fxd" ${i.px||i.exp?'':'hidden'}>Ważne do<input id="fe" name="fe" type="date" value="${esc(i.exp)}"></label></div>
+<details ${i.ml||i.kcal?'open':''}><summary class="m" style="padding:8px 0;cursor:pointer">Woda lub jedzenie</summary><div class="two">${fld('fm','Woda w sztuce, ml',i.ml,dec)}${fld('fk','Kalorie w sztuce',i.kcal,dec)}</div></details>
 <div class="f">Pora roku<div class="row" style="gap:18px;color:var(--ink);font-size:16px">${Object.entries(VAR).map(([k,t])=>`<label class="row"><input type="checkbox" name="fv" value="${k}" ${!i.v||i.v.includes(k)?'checked':''}>${t}</label>`).join('')}</div></div>
 ${i.sub.length?`<div class="f">Skład<div style="color:var(--ink);font-size:16px">${i.sub.map((u,x)=>`<label class="row" style="padding:7px 0"><input type="checkbox" name="fs" value="${x}" ${u.on?'checked':''}>${esc(u.n)}</label>`).join('')}</div></div>`:''}
 <details ${i.sub.length?'':''}><summary class="m" style="padding:8px 0;cursor:pointer">${i.sub.length?'Zmień skład':'Rozpisz skład'}</summary><textarea name="ft" rows="6" aria-label="Skład, jedna pozycja w wierszu" placeholder="Jedna pozycja w wierszu">${esc(i.sub.map(u=>u.n).join('\n'))}</textarea></details>
@@ -234,12 +235,13 @@ document.addEventListener('change',async e=>{const t=e.target,i=t.dataset.id&&by
  else if(t.id==='body')act('',()=>{S.body=num(t.value);t.blur()});
  else if(t.id==='var')act('Wariant: '+VAR[t.value],()=>S.vr=t.value);
  else if(t.id==='fil')lists();
+ else if(t.id==='fx')$('#fxd').hidden=!t.checked;
  else if(t.id==='file'){try{const o=fix(JSON.parse(await t.files[0].text()));if(!o)throw 0;D.close();act('Kopia wczytana',()=>S=o)}catch{toast('To nie jest kopia zestawu Plecak 72H.')}}});
 $('#q').addEventListener('input',lists);
 D.addEventListener('submit',e=>{e.preventDefault();const F=e.target,d=new FormData(F),k=F.dataset.f;D.close();
  if(k==='item'){const v=d.getAll('fv').join(''),old=by(F.dataset.id),on2=d.getAll('fs').map(Number),nm=old?old.sub.filter((u,x)=>on2.includes(x)).map(u=>u.n):[];
-  const o={n:d.get('fn').trim()||'Bez nazwy',d:d.get('fd').trim(),g:num(d.get('fg')),q:Math.max(1,Math.round(num(d.get('fq'),1))),loc:d.get('fl'),exp:d.get('fe'),ml:num(d.get('fm')),kcal:num(d.get('fk')),v:v.length===3?'':v,sub:d.get('ft').split('\n').map(s=>s.trim()).filter(Boolean).map(n=>({n,on:nm.includes(n)}))};
-  act(old?'Zapisano: '+o.n:'Dodano: '+o.n,()=>{if(old){if(o.loc!==old.loc&&o.loc!=='X')old.home=o.loc==='S'?old.home:o.loc;Object.assign(old,o)}else S.items.push({id:'n'+Date.now().toString(36),home:o.loc==='S'||o.loc==='X'?'G':o.loc,ic:o.ml?1:o.kcal?0:'box',px:o.ml||o.kcal?1:0,h:0,k:'',on:false,...o})})}
+  const o={n:d.get('fn').trim()||'Bez nazwy',d:d.get('fd').trim(),g:num(d.get('fg')),q:Math.max(1,Math.round(num(d.get('fq'),1))),loc:d.get('fl'),px:d.get('fx')?1:0,exp:d.get('fx')?d.get('fe'):'',ml:num(d.get('fm')),kcal:num(d.get('fk')),v:v.length===3?'':v,sub:d.get('ft').split('\n').map(s=>s.trim()).filter(Boolean).map(n=>({n,on:nm.includes(n)}))};
+  act(old?'Zapisano: '+o.n:'Dodano: '+o.n,()=>{if(old){if(o.loc!==old.loc&&o.loc!=='X')old.home=o.loc==='S'?old.home:o.loc;Object.assign(old,o)}else S.items.push({id:'n'+Date.now().toString(36),home:o.loc==='S'||o.loc==='X'?'G':o.loc,ic:o.ml?1:o.kcal?0:'box',h:0,k:'',on:false,...o})})}
  if(k==='addS')act('Mały plecak dodany',()=>{S.parts.S=+d.get('m');if(d.get('h'))S.items.forEach(i=>{if(i.h&&i.loc!=='B'&&i.loc!=='X')i.loc='S'});sel='S'});
  if(k==='off'){const l=F.dataset.l,t=d.get('t');act(l==='S'?'Mały plecak odłożony':LOC[l]+' odpięta',()=>{S.items.forEach(i=>{if(i.loc===l)i.loc=t==='home'?(has(i.home)&&i.home!==l?i.home:'G'):t||'G'});S.parts[l]=0;sel=LOC[t]&&t!=='X'?t:'G'})}
  if(k==='set')act('Ustawienia zapisane',()=>{S.days=Math.max(1,num(d.get('sd'),3));S.body=num(d.get('sb'));S.wg=num(d.get('sw'));S.kg=num(d.get('sk'));for(const x of'MLRS')S.tare[x]=num(d.get('t'+x))})});
