@@ -33,13 +33,13 @@ nav i{font-style:normal;background:var(--bad);color:#2a0502;border-radius:9px;fo
 main{max-width:1280px;margin:auto;padding:18px 16px 90px}main[hidden]{display:none!important}
 @media(max-width:520px){header{flex-wrap:wrap;gap:0}header b{padding-top:8px}nav{order:3;width:100%}nav button{flex:1;min-height:46px;padding:0 4px}#set{margin-top:4px}}
 </style>
-<header><b>Plecak 72H</b><nav aria-label="Widoki"><button data-a="view" data-v="pack">Plecak</button><button data-a="view" data-v="list">Lista</button><button data-a="view" data-v="check">Kontrola<span id="nb"></span></button></nav>
+<header><b>Plecak 72H</b><nav aria-label="Widoki"><button data-a="view" data-v="pack">Plecak</button><button data-a="view" data-v="list">Lista</button><button data-a="view" data-v="check">Kontrola<span id="nb"></span></button><button data-a="view" data-v="auto">Auto</button></nav>
 <button id="set" data-a="settings" aria-label="Ustawienia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button></header>
 
 <style>
 #pack{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px 28px;align-items:start}
 .seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--pan)}.seg button{border:0;min-height:44px;background:none;color:var(--mut)}.seg button[aria-pressed=true]{background:var(--hi);color:var(--ink)}
-#stats{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:12px}#stats div{line-height:1.2}#stats b{font:700 25px "Space Grotesk",sans-serif;display:block}
+#stats,#astats{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:12px}#stats div,#astats div{line-height:1.2}#stats b,#astats b{font:700 25px "Space Grotesk",sans-serif;display:block}
 #stage{position:relative;height:clamp(400px,64vh,680px);margin-top:12px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#3b4639,#1f2726 58%,#191f21)}
 #kit{position:absolute;left:50%;top:50%}#kit img{position:absolute;pointer-events:none;transition:transform .35s,opacity .35s}
 #kit.cut img{opacity:.2}
@@ -77,10 +77,19 @@ aside{background:var(--pan);border-radius:18px;padding:20px}
 <style>
 #cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}#cards section{background:var(--pan);border-radius:16px;padding:20px}#cards .big{font:700 34px/1.15 "Space Grotesk",sans-serif;margin:6px 0}
 .ex{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:4px 12px;align-items:center;border-top:1px solid var(--line);padding:9px 0}
-ul{margin:8px 0 0;padding-left:20px}.wide{grid-column:1/-1}
+ul{margin:8px 0 0;padding-left:20px}.wide{grid-column:1/-1}.cap{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 24px;margin:10px 0 4px}
 @media(max-width:760px){#cards{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){.ex{grid-template-columns:minmax(0,1fr) 146px}}
 </style>
 <main id="check" hidden><h1>Kontrola zestawu</h1><div id="cards"></div></main>
+
+<style>
+#auto .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start;margin-top:16px}
+#at{min-height:360px;resize:vertical;line-height:1.5}
+.zc{background:var(--pan);border-radius:16px;padding:16px;margin-bottom:14px}.zc .it{padding:4px 0}.zc .it .n{flex:1;line-height:1.3}
+@media(max-width:900px){#auto .cols{grid-template-columns:minmax(0,1fr)}#at{min-height:240px}}
+</style>
+<main id="auto" hidden><h1>Tryb AUTO</h1><p class="m" style="margin-top:8px;max-width:760px">Wpisz, co masz, po jednej rzeczy w wierszu, w dowolnej kolejności. Możesz dopisać liczbę sztuk, litry albo masę, np. „3 racje”, „woda 4 l”, „śpiwór 1200 g”. Aplikacja przypisze części plecaka, sprawdzi, czy się zmieści, i podpowie, czego brakuje.</p>
+<div class="cols"><section><textarea id="at" aria-label="Twoje wyposażenie, jedna rzecz w wierszu" placeholder="apteczka&#10;czołówka&#10;woda 4 l&#10;3 racje&#10;śpiwór 1200 g"></textarea><div class="row" style="margin-top:10px"><button class="p" data-a="plan">Rozmieść</button><button data-a="mine">Wstaw obecną listę</button></div></section><section id="ares"><p class="m">Tu pojawi się plan rozmieszczenia.</p></section></div></main>
 
 <style>
 dialog{background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(560px,calc(100vw - 24px));max-height:88vh;overflow:auto}dialog::backdrop{background:#070a0bcc}
@@ -101,7 +110,85 @@ const LOC={K:'Klapa',G:'Komora główna',L:'Lewa sakwa',R:'Prawa sakwa',D:'Komor
 const TIP={K:'Rzeczy, po które sięgasz w marszu.',G:'Wodę i racje ułóż blisko pleców. Kurtkę zostaw na wierzchu.',L:'Woda, uzdatnianie i narzędzia.',R:'Woda, apteczka i higiena.',D:'Nocleg. Śpiwór zapakuj w worek wodoszczelny.',S:'Podręczny zestaw na wypadek, gdy zostawiasz duży plecak.'};
 const VAR={l:'Lato',t:'Trzy sezony',z:'Zima'};
 const GL={stove:'<path d="M7 9h10M8 9l-2-3M16 9l2-3M12 9V6M9 12h6v8H9zM12 9v3"/>',mug:'<path d="M5 6h11v13H5zM16 9h3v6h-3"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M6 6l1 1M17 17l1 1M18 6l-1 1M7 17l-1 1"/>',heat:'<path d="M7 20h10M8 16c-3-4 3-5 0-11M13 16c-3-4 3-5 0-11M18 16c-3-4 3-5 0-11"/>',box:'<path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/>'};
-// n nazwa, d opis, g masa sztuki w gramach, q sztuki, loc miejsce, ic ikona, ml, kcal, px ma termin, v warianty, h podręczne, k rola
+// Pojemność części w litrach. Szacunek: komplet ok. 90 + 10 l.
+const CAP={K:6,G:50,D:20,L:7,R:7,S:10};
+const nrm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
+// Katalog trybu AUTO: wzorzec (bez polskich znaków), nazwa, g sztuki, litry, miejsca od najlepszego (Y = lżejsza sakwa, B = przy sobie),
+// rola do Braków, ikona, dodatki (ml, kcal, px, h, t wskazanie). Kolejność ma znaczenie: wygrywa pierwszy pasujący.
+const CAT=[
+[/pokrowiec/,'Pokrowiec',300,1,'G','','box',{t:'Na deszcz i do maskowania. Na wierzchu komory głównej.'}],
+[/plecak|zasobnik|sakw/,'',0,0,'','','box',{part:1}],
+[/plachta pod|footprint/,'Płachta pod matę',100,.5,'D','',26],
+[/spiwor/,'Śpiwór',1200,8,'DG','sleep',23,{t:'Na dnie, w worku wodoszczelnym. Potrzebny dopiero na postoju.'}],
+[/karimat|piank/,'Karimata',350,0,'D','',24,{t:'Przytrocz na zewnątrz pod komorą dolną. Nie zajmuje miejsca w środku.'}],
+[/mata|materac/,'Mata izolacyjna',550,2,'DG','',24,{t:'Zwinięta w komorze dolnej, obok śpiwora.'}],
+[/namiot/,'Namiot',2000,5,'DG','shelter',25,{t:'Mokry po nocy pakuj osobno, z dala od śpiwora.'}],
+[/tarp|plachta|palatk|hamak|bivy|biwak/,'Schronienie',700,2.5,'DG','shelter',25,{t:'W komorze dolnej. Mokry po nocy pakuj osobno.'}],
+[/przeciwdeszcz|deszcz|membran|gore|poncho|peleryn/,'Kurtka przeciwdeszczowa',350,2,'G','rain',3,{h:1,t:'Na samej górze komory głównej, żeby wyjąć ją od razu.'}],
+[/chusta trojk|trojkatn/,'Chusta trójkątna',50,.1,'YG','',19,{t:'Do unieruchomienia ręki. Trzymaj przy apteczce.'}],
+[/rekawic\w* robocz|robocze/,'Rękawice robocze',70,.2,'Y','',15],
+[/czapk|kominiar|buff|chust(a|ka)\b|komin|rekawic|kapelusz/,'Czapka lub rękawice',90,.3,'K','warm',6,{t:'W klapie, pod ręką na postoju.'}],
+[/kask|helm/,'Kask',400,0,'B','','box',{t:'Na głowie albo przypięty na zewnątrz.'}],
+[/polar|bluza|softshell|sweter/,'Bluza ocieplająca',400,3,'G','warm2',2,{t:'Na wierzchu komory głównej, zakładasz na postoju.'}],
+[/puch|ocieplan|parka|kurtka zim/,'Kurtka ocieplana',550,5,'G','warm2',2,{t:'W worku wodoszczelnym. Mokra izolacja nie grzeje.'}],
+[/skarpet/,'Skarpety',70,.2,'G','',2,{t:'Zapasowa para w worku wodoszczelnym. Suche stopy to podstawa marszu.'}],
+[/termoakt|termiczn\w* bielizn|bielizn\w* termiczn|legins|kalesony/,'Bielizna termiczna',250,.8,'G','',2,{t:'W worku wodoszczelnym w komorze głównej.'}],
+[/bielizn|majt|bokserk/,'Bielizna',80,.2,'G','',2,{t:'W worku wodoszczelnym w komorze głównej.'}],
+[/koszul|t-?shirt/,'Koszulka',180,.5,'G','',2,{t:'W worku wodoszczelnym w komorze głównej.'}],
+[/spodni/,'Spodnie',450,1.5,'G','',2,{t:'W worku wodoszczelnym w komorze głównej.'}],
+[/odziez|ubrani/,'Odzież na zmianę',1100,4,'G','',2,{t:'W worku wodoszczelnym w komorze głównej.'}],
+[/buty|obuwi/,'Buty',0,0,'B','',30,{t:'Na nogach. Rozchodzone, nie nowe.'}],
+[/zegar/,'Zegarek',0,0,'B','','box'],
+[/staza|opaska uciskow|tourniquet|\bcat\b/,'Opaska uciskowa',80,.1,'KG','',19,{h:1,t:'Tylko po przeszkoleniu. Musi być pod ręką, nigdy na dnie.'}],
+[/apteczk|ifak|opatrun|bandaz|plastr/,'Apteczka',400,1.5,'YG','aid',19,{px:1,h:1,t:'W sakwie, na wierzchu: musi być dostępna od razu.'}],
+[/\bleki\b|\blek\b|lekarstw|przeciwbol|ibupr|paracet|apap/,'Leki',60,.1,'YG','',20,{px:1,h:1,t:'Zapas na 7 dni i kartka z dawkami.'}],
+[/okular|gogle/,'Okulary',40,.1,'KG','','box'],
+[/krem|uv\b|przeciwslon|repelent|komar|kleszcz/,'Krem lub repelent',100,.1,'KG','','sun',{px:1}],
+[/tabletk|uzdatn|aquatab|chlor/,'Tabletki do wody',20,.05,'YG','filter',16,{px:1,h:1,t:'Sprawdź czas działania w ulotce.'}],
+[/filtr|sawyer|lifestraw|katadyn/,'Filtr do wody',100,.3,'YG','filter',16,{h:1,t:'W sakwie razem z wodą.'}],
+[/pojemnik|kanister|worek na wod/,'Pojemnik na wodę',80,.2,'YG','',17],
+[/bukla|camel|hydrat/,'Bukłak',150,0,'G','',1,{ml:2000,px:1,t:'W kieszeni na bukłak, przy plecach w komorze głównej.'}],
+[/\bwod(a|y|e|zie)?\b|butelk|bidon|manierk/,'Woda pitna',30,0,'YG','',1,{ml:1000,px:1,h:1,t:'Butelki w sakwach pod ręką, zapas w komorze głównej przy plecach.'}],
+[/liofil/,'Liofilizat',150,1,'G','',0,{kcal:600,px:1,t:'Wymaga wrzątku, ok. 0,5 l wody na porcję.'}],
+[/racj|mre|jedzeni|posil|prowiant/,'Racja żywnościowa',700,2.5,'G','',0,{kcal:2800,px:1,t:'Ciężka, więc w komorze głównej przy plecach, na wysokości łopatek.'}],
+[/konserw|puszk/,'Konserwa',300,.3,'G','',0,{kcal:450,px:1,t:'Przy plecach. Potrzebny otwieracz albo nóż.'}],
+[/baton|przekask|orzech|bakali|czekolad|suszon|zel energ/,'Przekąski',60,.1,'KG','',0,{kcal:250,px:1,h:1,t:'W klapie, do jedzenia w marszu.'}],
+[/kuchenk|palnik|jetboil|stove/,'Kuchenka',150,.6,'G','stove','stove',{t:'Tylko na zewnątrz lub przy dobrej wentylacji.'}],
+[/kartusz|gaz|paliw|esbit|spiryt|benzyn/,'Paliwo',200,.5,'G','fuel','stove',{t:'Z dala od źródeł ciepła. Na mrozie ogrzej przy ciele przed użyciem.'}],
+[/kubek|menazk|garnek|garnuszek|naczyni|kociol/,'Naczynie do gotowania',150,.6,'G','pot','mug',{t:'Schowaj w nim kuchenkę, żeby nie zajmowała osobno miejsca.'}],
+[/lyzk|widel|niezbedn|sztuc|spork/,'Sztućce',30,.05,'YG','','box'],
+[/czolowk|latark/,'Latarka',90,.2,'KG','light',8,{h:1,t:'W klapie, żeby sięgnąć po zmroku. Zablokuj włącznik.'}],
+[/bateri|akumulatork|ogniwa/,'Baterie',25,.02,'KG','batt',11,{px:1,t:'Sprawdź termin. Litowe lepiej znoszą mróz.'}],
+[/power ?bank/,'Powerbank',400,.3,'G','',4,{t:'Doładowuj co 3 miesiące. Na mrozie trzymaj bliżej ciała.'}],
+[/ladowar|kabel|przewod/,'Ładowarka',90,.2,'G','',7],
+[/radio/,'Radio',150,.3,'KG','',9,{t:'Sprawdź wcześniej częstotliwości lokalnych stacji.'}],
+[/map[ayi]/,'Mapa',80,.1,'KG','',10,{h:1,t:'W klapie, w woreczku strunowym.'}],
+[/kompas|busol/,'Kompas',40,.05,'KG','',10,{h:1}],
+[/gps/,'GPS',150,.2,'KG','',10],
+[/zapalni|zapalk|krzesiw|podpalk|rozpalk/,'Rozpałka',30,.05,'KG','fire',12,{h:1,t:'Dwa niezależne źródła ognia, każde w innym miejscu.'}],
+[/gwizd/,'Gwizdek',10,0,'KG','',12,{h:1,t:'Przypnij do szelki.'}],
+[/nozycz/,'Nożyczki',30,.05,'YG','',14],
+[/noz|multitool|scyzor|leatherman|maczet/,'Nóż lub multitool',130,.1,'YK','',14,{h:1}],
+[/saperk|lopat|siekier|toporek|pila/,'Narzędzie',600,1,'G','',14,{t:'Ciężkie, więc przy plecach albo przytroczone.'}],
+[/folia|nrc|koc ratun|termiczn/,'Folia NRC',60,.1,'YG','',21,{h:1}],
+[/maseczk|maska|ffp/,'Maska FFP2',10,.1,'YG','',21,{px:1}],
+[/papier toal/,'Papier toaletowy',60,.3,'YG','',22],
+[/recznik/,'Ręcznik',150,.6,'YG','',22],
+[/higien|szczotecz|past[ay] do|mydl|chusteczk|nawilz|dezynf|antybakt/,'Higiena',120,.4,'YG','',22,{t:'W woreczku, w sakwie.'}],
+[/ogrzewacz/,'Ogrzewacze',40,.05,'KG','','heat',{px:1,t:'Jednorazowe, sprawdź termin.'}],
+[/worek|worki|strunow|dry ?bag/,'Worki',50,.1,'G','',5,{t:'Wkład wodoszczelny do komory głównej i zapas.'}],
+[/\blin[aey]\b|linka|paracord|sznur|tasm|opask|naprawcz|igla|nici/,'Zestaw naprawczy',90,.2,'YG','',18],
+[/notes|notatn|olowek|dlugopis/,'Notes',40,.1,'KG','',13],
+[/dokument|dowod|paszport|gotowk|pieniadz|portfel/,'Dokumenty',0,0,'B','docs',27,{t:'Przy sobie, w szczelnym etui. Nie w plecaku, który możesz zostawić.'}],
+[/pendriv|usb|nosnik/,'Nośnik danych',10,0,'B','',28],
+[/telefon|smartfon|komork/,'Telefon',0,0,'B','',29,{t:'Przy sobie. Mapy offline pobierz wcześniej.'}],
+[/klucz/,'Klucze',0,0,'B','',29],
+[/lornet/,'Lornetka',500,.8,'KG','','box']
+].map(([re,n,g,vol,z,k,ic,x])=>({re,n,g,vol,z,k,ic,...x}));
+const cat=n=>CAT.find(c=>c.re.test(nrm(n)));
+// Uzupełnia objętość i rolę rzeczy dodanych przed trybem AUTO
+const fill=i=>{const c=cat(i.n);if(typeof i.vol!='number')i.vol=c?(c.ml?(i.ml||c.ml)/1000:c.vol):1;if(!i.k&&c)i.k=c.k;return i};
+// n nazwa, d opis, g masa sztuki w gramach, q sztuki, loc miejsce, ic ikona, ml, kcal, px ma termin, v warianty, h podręczne, k rola, vol litry sztuki
 const seed=()=>[
 ['Czołówka','Z blokadą włącznika',90,1,'K',8,{h:1,k:'light'}],['Radio kieszonkowe','Odbiornik FM',145,1,'K',9],['Mapa i kompas','Okolica i drogi zapasowe',85,1,'K',10,{h:1}],
 ['Zapas baterii','Do czołówki i radia',80,1,'K',11,{px:1}],['Gwizdek i zapalniczka','Dodatkowo odblask',40,1,'K',12,{h:1,k:'fire'}],['Notes i ołówek','Mały format',40,1,'K',13],
@@ -118,14 +205,14 @@ const seed=()=>[
 ['Śpiwór letni','Komfort ok. 8°C',750,1,'D',23,{v:'l',k:'sleep'}],['Śpiwór','Komfort ok. 0°C',1100,1,'D',23,{v:'t',k:'sleep'}],['Śpiwór zimowy','Komfort ok. -10°C',1700,1,'D',23,{v:'z',k:'sleep'}],
 ['Mata izolacyjna','R ok. 4, z łatkami',550,1,'D',24],['Druga mata piankowa','Pod główną matę na mróz',350,1,'D',24,{v:'z'}],['Tarp z odciągami','3 × 3 m, 8 śledzi',700,1,'D',25,{k:'shelter'}],['Płachta pod matę','Ochrona od podłoża',100,1,'D',26],['Ogrzewacze chemiczne','6 szt. do rękawic i butów',240,1,'D','heat',{v:'z',px:1}],
 ['Dokumenty i gotówka','W szczelnym etui',0,1,'B',27],['Zaszyfrowany nośnik USB','Kopia dokumentów offline',0,1,'B',28],['Telefon i klucze','Mapy offline i kontakty',0,1,'B',29],['Buty i strój do marszu','Dopasowane do pogody',0,1,'B',30]
-].map(([n,d,g,q,loc,ic,x],i)=>({id:'i'+i,n,d,g,q,loc,home:loc,ic,ml:0,kcal:0,px:0,v:'',h:0,k:'',exp:'',on:false,sub:[],...x}));
-const fresh=()=>({v:1,ts:0,vr:'t',days:3,body:0,wg:3,kg:2500,parts:{L:1,R:1,S:0},tare:{M:2860,L:250,R:250,S:460},items:seed()});
+].map(([n,d,g,q,loc,ic,x],i)=>fill({id:'i'+i,n,d,g,q,loc,home:loc,ic,ml:0,kcal:0,px:0,v:'',h:0,k:'',exp:'',on:false,sub:[],...x}));
+const fresh=()=>({v:1,ts:0,auto:'',vr:'t',days:3,body:0,wg:3,kg:2500,parts:{L:1,R:1,S:0},tare:{M:2860,L:250,R:250,S:460},items:seed()});
 
 let S,view='pack',cut=0,sel='G',undo=[],dirty=false,base=0,ref=null,ready=false,busy=false,tm,tt,dl=null;
 const KEY='plecak72h';
 const fix=o=>{const d=fresh();if(!o||!Array.isArray(o.items))return null;const s={...d,...o,parts:{...d.parts,...o.parts},tare:{...d.tare,...o.tare}};
- for(const k in d.tare)s.tare[k]=num(s.tare[k]);s.days=Math.max(1,num(s.days,3));for(const k of['body','wg','kg'])s[k]=num(s[k]);if(!VAR[s.vr])s.vr='t';
- s.items=o.items.filter(i=>i&&typeof i=='object').map((i,n)=>({v:'',k:'',d:'',exp:'',...i,id:String(i.id||'x'+n),n:String(i.n||'Bez nazwy'),g:num(i.g),q:Math.max(1,num(i.q,1)),ml:num(i.ml),kcal:num(i.kcal),loc:LOC[i.loc]?i.loc:'X',home:LOC[i.home]?i.home:'G',sub:Array.isArray(i.sub)?i.sub.map(u=>({n:String(u.n),on:!!u.on})):[]}));return s};
+ for(const k in d.tare)s.tare[k]=num(s.tare[k]);s.days=Math.max(1,num(s.days,3));for(const k of['body','wg','kg'])s[k]=num(s[k]);if(!VAR[s.vr])s.vr='t';s.auto=String(s.auto||'');
+ s.items=o.items.filter(i=>i&&typeof i=='object').map((i,n)=>fill({v:'',k:'',d:'',exp:'',...i,id:String(i.id||'x'+n),n:String(i.n||'Bez nazwy'),g:num(i.g),q:Math.max(1,num(i.q,1)),ml:num(i.ml),kcal:num(i.kcal),loc:LOC[i.loc]?i.loc:'X',home:LOC[i.home]?i.home:'G',sub:Array.isArray(i.sub)?i.sub.map(u=>({n:String(u.n),on:!!u.on})):[]}));return s};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o){S=fix(o.s);dirty=!!o.dirty;base=o.base||0}}catch{}
 S=S||fresh();
 const local=()=>{try{localStorage.setItem(KEY,JSON.stringify({s:S,dirty,base}))}catch{}};
@@ -135,7 +222,15 @@ function act(msg,fn){undo.push(JSON.stringify(S));if(undo.length>30)undo.shift()
 function toast(m,u){$('#toast span').textContent=m;$('#toast button').hidden=!u;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,6000)}
 
 const on=i=>!i.v||i.v.includes(S.vr),live=()=>S.items.filter(on),at=l=>live().filter(i=>i.loc===l);
-const w=i=>i.g*i.q,sum=(a,fn)=>a.reduce((t,i)=>t+fn(i),0),lw=l=>sum(at(l),w);
+const w=i=>i.g*i.q,sum=(a,fn)=>a.reduce((t,i)=>t+fn(i),0),lw=l=>sum(at(l),w),lv=l=>sum(at(l),i=>(i.vol||0)*i.q);
+const over=l=>`${LOC[l]} ${l==='S'?'jest przepełniony':'jest przepełniona'} o ok. ${f(lv(l)-CAP[l])} l.`;
+function gaps(P){const m=[],r=k=>P.some(i=>i.k===k);
+ [['light','latarki lub czołówki'],['fire','zapalniczki lub krzesiwa'],['filter','filtra lub tabletek do wody'],['stove','kuchenki'],['aid','apteczki'],['sleep','śpiwora'],['shelter','schronienia (tarp, płachta, namiot)'],['warm','ochrony głowy'],['rain','kurtki przeciwdeszczowej lub poncha'],['docs','dokumentów przy sobie']].forEach(([k,n])=>r(k)||m.push('Brakuje '+n+'.'));
+ if(S.vr!=='l'&&!r('warm2'))m.push('Brakuje bluzy ocieplającej.');
+ if(r('stove')&&!r('fuel')&&!P.some(i=>/kartusz|gaz|paliw|esbit|spiryt/.test(nrm(i.n))))m.push('Masz kuchenkę, ale nie masz paliwa.');
+ if(r('stove')&&!r('pot'))m.push('Masz kuchenkę, ale nie masz naczynia do gotowania.');
+ if(r('light')&&!r('batt'))m.push('Rozważ zapas baterii do latarki.');
+ return m}
 const has=l=>l in S.parts?!!S.parts[l]:true,locs=()=>['K','G','L','R','D','S'].filter(has);
 const big=()=>S.tare.M+['K','G','D'].reduce((t,l)=>t+lw(l),0)+['L','R'].filter(has).reduce((t,l)=>t+S.tare[l]+lw(l),0)+(S.parts.S===1?S.tare.S+lw('S'):0);
 const sep=()=>S.parts.S===2?S.tare.S+lw('S'):0;
@@ -159,7 +254,7 @@ function stage(){
 
 function render(){
  if(!has(sel)&&sel in S.parts)sel='G';
- for(const v of['pack','list','check'])$('#'+v).hidden=v!==view;
+ for(const v of['pack','list','check','auto'])$('#'+v).hidden=v!==view;
  $$('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===cut));
  const P=inn(),wat=sum(P,i=>i.ml*i.q)/1000,cal=sum(P,i=>i.kcal*i.q),tot=big(),all=tot+sep(),pct=S.body?all/S.body/10:0;
  const pk=P.filter(i=>i.loc!=='B'),late=P.filter(i=>i.exp&&day(i.exp)<=30),nod=P.filter(i=>i.px&&!i.exp);
@@ -167,15 +262,13 @@ function render(){
  $('#stats').innerHTML=`<div><b>${f(tot/1000)} kg</b><small>${sep()?'duży plecak':'masa z planu'}</small></div>${sep()?`<div><b>${f(sep()/1000)} kg</b><small>mały plecak osobno</small></div>`:''}<div><b>${f(wat/S.days)} l</b><small>wody na dzień</small></div><div><b>${f(cal/S.days,0)}</b><small>kcal na dzień</small></div>${pct?`<div><b class="${pct>30?'warn':''}">${f(pct,0)}%</b><small>masy ciała</small></div>`:''}`;
  $('#parts').innerHTML=[['L','Lewa sakwa'],['R','Prawa sakwa'],['S','Mały plecak']].map(([l,n])=>`<button data-a="part" data-v="${l}" aria-pressed="${has(l)}">${n}<small>${l==='S'?['Dodaj do zestawu','Przypięty','Niesiony osobno'][S.parts.S]:has(l)?'Przypięta, odepnij':'Odpięta, przypnij'}</small></button>`).join('');
  const a=at(sel);
- $('#side').innerHTML=`<div class="row sp"><h2>${LOC[sel]}</h2><b>${kg(lw(sel))}</b></div><p class="m" style="margin:8px 0 14px">${TIP[sel]}</p>${a.map(row).join('')||'<p class="m">Pusto. Dodaj rzecz albo przenieś coś z innej części.</p>'}<div class="bar"><i style="width:${a.length?a.filter(i=>i.on).length/a.length*100:0}%"></i></div><div class="row sp"><small>Spakowane ${a.filter(i=>i.on).length} z ${a.length}</small><span class="row"><button data-a="add" data-v="${sel}">Dodaj</button><button class="p" data-a="all" data-v="${sel}">Spakuj całość</button></span></div>`;
+ $('#side').innerHTML=`<div class="row sp"><h2>${LOC[sel]}</h2><b>${kg(lw(sel))}</b></div><p class="m" style="margin:8px 0 4px">${TIP[sel]}</p><p class="m ${lv(sel)>CAP[sel]?'warn':''}" style="margin-bottom:14px">Zajęte ok. ${f(lv(sel))} z ${CAP[sel]} l</p>${a.map(row).join('')||'<p class="m">Pusto. Dodaj rzecz albo przenieś coś z innej części.</p>'}<div class="bar"><i style="width:${a.length?a.filter(i=>i.on).length/a.length*100:0}%"></i></div><div class="row sp"><small>Spakowane ${a.filter(i=>i.on).length} z ${a.length}</small><span class="row"><button data-a="add" data-v="${sel}">Dodaj</button><button class="p" data-a="all" data-v="${sel}">Spakuj całość</button></span></div>`;
  stage();
  const dn=pk.filter(i=>i.on);
  $('#prog').innerHTML=`<div class="bar" style="margin-top:16px"><i style="width:${pk.length?dn.length/pk.length*100:0}%"></i></div><p class="m">Spakowane ${dn.length} z ${pk.length}, ${f(sum(dn,w)/1000)} z ${f(sum(pk,w)/1000)} kg zawartości. Przy sobie ${at('B').filter(i=>i.on).length} z ${at('B').length}.</p>`;
  $('#var').innerHTML=Object.entries(VAR).map(([k,n])=>`<option value="${k}" ${k===S.vr?'selected':''}>${n}</option>`).join('');
  lists();
- const miss=[];const role=k=>P.some(i=>i.k===k);
- [['light','źródła światła'],['fire','zapalniczki'],['filter','filtra lub tabletek do wody'],['stove','kuchenki i paliwa'],['aid','apteczki'],['sleep','śpiwora'],['shelter','schronienia (tarp)'],['warm','ochrony głowy']].forEach(([k,n])=>role(k)||miss.push('Brakuje '+n+'.'));
- if(S.vr!=='l'&&!role('warm2'))miss.push('Brakuje bluzy ocieplającej.');
+ const miss=gaps(P),role=k=>P.some(i=>i.k===k);locs().filter(l=>lv(l)>CAP[l]).forEach(l=>miss.push(over(l)));
  const xs=live().filter(i=>i.loc==='X');if(xs.length)miss.push('Poza zestawem zostało rzeczy: '+xs.length+'.');
  const wd=wat/S.days,cd=cal/S.days,df=Math.abs(lw('L')-lw('R')),meter=(v,t)=>`<div class="bar"><i style="width:${Math.min(100,t?v/t*100:100)}%"></i></div>`;
  const foc=document.activeElement?.id;
@@ -184,6 +277,7 @@ function render(){
 <section><h3>Jedzenie</h3><p class="big ${cd<S.kg?'warn':'good'}">${f(cd,0)} kcal na dzień</p>${meter(cd,S.kg)}<p class="m">Razem ${f(cal,0)} kcal, cel ${f(S.kg,0)} kcal dziennie. ${role('stove')?'Masz na czym podgrzać posiłek.':'Bez kuchenki wybierz racje do jedzenia na zimno.'}</p></section>
 <section><h3>Masa a Twoje ciało</h3>${pct?`<p class="big ${pct>30?'warn':pct>20?'':'good'}">${f(pct,0)}% masy ciała</p>${meter(pct,40)}<p class="m">${f(all/1000)} kg. ${pct>30?'Bardzo ciężko na dłuższy marsz. Odchudź zestaw.':pct>20?'Ciężko. Zrób marsz próbny z pełnym plecakiem.':'Rozsądny zakres.'} Progi 20% i 30% są orientacyjne.</p>`:'<p class="m" style="margin:8px 0">Podaj swoją masę, a policzę obciążenie.</p>'}<label class="row" style="margin-top:10px"><span class="m">Twoja masa w kg</span><input id="body" inputmode="decimal" style="width:110px" value="${S.body||''}"></label></section>
 <section><h3>Równowaga sakw</h3>${has('L')&&has('R')?`<p class="big ${df>300?'warn':'good'}">${kg(df)} różnicy</p><p class="m">Lewa ${kg(lw('L'))}, prawa ${kg(lw('R'))}. ${df>300?'Przenieś coś na lżejszą stronę.':'Plecak nie będzie ciągnął na bok.'}</p>`:`<p class="m" style="margin-top:8px">${has('L')||has('R')?'Przypięta jest tylko jedna sakwa, więc plecak będzie ciągnął na bok.':'Obie sakwy są odpięte.'}</p>`}</section>
+<section class="wide"><h3>Miejsce w częściach</h3><div class="cap">${locs().map(l=>`<div><div class="row sp"><span>${LOC[l]}</span><small class="${lv(l)>CAP[l]?'warn':''}">${f(lv(l))} z ${CAP[l]} l</small></div>${meter(lv(l),CAP[l])}</div>`).join('')}</div><p class="m">Pojemności części i objętości rzeczy są szacunkowe.</p></section>
 <section class="wide"><h3>Braki</h3>${miss.length?`<ul>${miss.map(m=>`<li>${m}</li>`).join('')}</ul>`:'<p class="good" style="margin-top:8px">Podstawowe grupy wyposażenia są na liście.</p>'}</section>
 <section class="wide"><div class="row sp"><h3>Terminy ważności</h3><button data-a="ics" ${P.some(i=>i.exp&&day(i.exp)>=0)?'':'disabled'}>Przypomnienia do kalendarza</button></div><p class="m" style="margin:8px 0 12px">${nod.length?`Bez daty: ${nod.length}. Przepisz je z opakowań. `:''}Aplikacja ostrzega 30 dni przed terminem, a plik do kalendarza przypomni sam.</p>${P.filter(i=>i.px||i.exp).sort((x,y)=>(x.exp||'9')<(y.exp||'9')?-1:1).map(i=>`<div class="ex"><label for="e${esc(i.id)}">${esc(i.n)}<br><small>${LOC[i.loc]}${i.exp?'. '+exT(i):''}</small></label><input type="date" id="e${esc(i.id)}" data-c="exp" data-id="${esc(i.id)}" value="${esc(i.exp)}"></div>`).join('')}</section>`;
 }
@@ -217,6 +311,47 @@ function ics(){const st=new Date().toISOString().replace(/[-:]|\.\d+/g,''),c=s=>
  const e=inn().filter(i=>i.exp&&day(i.exp)>=0).map(i=>{const p=i.exp.split('-').map(Number),n=new Date(p[0],p[1]-1,p[2]+1),z=d=>String(d).padStart(2,'0');return['BEGIN:VEVENT','UID:'+i.id+'-'+i.exp+'@plecak72h','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+i.exp.replace(/-/g,''),'DTEND;VALUE=DATE:'+n.getFullYear()+z(n.getMonth()+1)+z(n.getDate()),'SUMMARY:'+c('Plecak 72H: kończy się '+i.n.slice(0,35)),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Wymiana w plecaku 72H','TRIGGER:-P30D','END:VALARM','END:VEVENT'].join('\r\n')});
  saveFile('Plecak-72H-terminy.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Plecak72H//PL',...e,'END:VCALENDAR',''].join('\r\n'),'text/calendar')}
 
+// Tryb AUTO: wiersz tekstu -> rzecz z katalogu, potem rozmieszczenie od największych z limitem litrów części
+function prs(ln){const s=ln.replace(/^\s*(?:[-*•–]|\d+[.)])\s+/,'').trim();if(!s)return null;
+ const t=nrm(s);let m,q=0,L=0,G=0;
+ if((m=t.match(/^(\d+)\s*(?:x|×|szt\.?)\s*/))||(m=t.match(/^(\d+)\s+(?!(?:l|ml|g|kg|litr\w*)\b)/))||(m=t.match(/(?:x|×)\s*(\d+)\s*$/))||(m=t.match(/(\d+)\s*szt/)))q=Math.min(+m[1],99);
+ if(m=t.match(/(\d+(?:[.,]\d+)?)\s*(?:l|litr\w*)\b/))L=num(m[1]);else if(m=t.match(/(\d+)\s*ml\b/))L=num(m[1])/1000;
+ const gs=[...t.matchAll(/(\d+(?:[.,]\d+)?)\s*(kg|g)\b/g)].pop();if(gs)G=num(gs[1])*(gs[2]==='kg'?1000:1);
+ const n=s.replace(/^\d+\s*(?:x|×|szt\.?)?\s+/i,'').replace(/\s*(?:x|×)\s*\d+\s*$/i,'').replace(/\s*\d+\s*szt\.?/i,'').trim()||s;
+ return{s:n[0].toUpperCase()+n.slice(1),q,L,G,c:cat(t)}}
+let pl=null;
+function mk(txt,add){const av=locs(),U={},M={},pcs=[],unk=[],out=[],prt=[];av.forEach(l=>{U[l]=add?lv(l):0;M[l]=add?lw(l):0});
+ txt.split('\n').forEach((ln,li)=>{const p=prs(ln);if(!p)return;if(p.c?.part)return prt.push(p.s);if(!p.c)unk.push(p.s);
+  const c=p.c||{n:'',g:0,vol:1,z:'G',k:'',ic:'box'};let q=p.q||1,ml=0,n=p.s;
+  if(c.ml){ml=p.L?p.L*1000:c.ml;if(c.n==='Woda pitna'&&!p.q&&p.L>2){q=Math.ceil(p.L);ml=Math.round(p.L*1000/q);n='Woda pitna, '+f(ml/1000)+' l'}}
+  const g=p.G?(c.k==='fuel'?Math.round(p.G*1.7):p.G):c.g+ml,vol=ml?ml/1000+.05:c.vol,z=(c.h&&S.parts.S?'S':'')+c.z;
+  for(let j=0;j<q;j++)pcs.push({li,n,c,g,vol,ml,z,fz:!!p.G})});
+ pcs.sort((a,b)=>b.vol-a.vol).forEach(p=>{let to='X';
+  for(const z of p.z+(p.z.includes('B')?'':'#GDYKS')){if(z==='#'){p.fb=1;continue}if(z==='B'){to='B';break}const cs=z==='Y'?['L','R'].filter(l=>av.includes(l)).sort((a,b)=>M[a]-M[b]):av.includes(z)?[z]:[];
+   const ok=cs.find(l=>U[l]+p.vol<=CAP[l]+1e-9);if(ok){to=ok;U[ok]+=p.vol;M[ok]+=p.g;break}}
+  if(to==='X')out.push(p.n);if(to==='X'||!p.fb)p.fb=0;p.loc=to});
+ const mp=new Map();pcs.sort((a,b)=>a.li-b.li).forEach(p=>{const k=p.li+'|'+p.loc+'|'+p.fb,e=mp.get(k);if(e)e.q++;else mp.set(k,{p,q:1})});
+ const t=Date.now().toString(36),hm=p=>'KGDLR'.includes(p.loc)?p.loc:(p.c.z.replace(/[SBY]/g,'')[0]||'G');
+ const items=[...mp.values()].map(({p,q},x)=>({id:'a'+t+x,n:p.n,d:(p.fb?'Zalecane miejsce jest pełne, więc trafiło tutaj. ':'')+(p.c.k==='fuel'&&p.fz?'Masa z pojemnikiem ok. '+p.g+' g. ':'')+(p.c.t||(p.c.n?'':'Nie rozpoznano. Sprawdź masę i miejsce.')),g:p.g,q,loc:p.loc,home:hm(p),ic:p.c.ic,ml:p.ml,kcal:p.c.kcal||0,px:p.c.px||0,v:'',h:p.c.h||0,k:p.c.k,exp:'',on:false,sub:[],vol:p.vol}));
+ return{items,unk:[...new Set(unk)],out:[...new Set(out)],prt}}
+function showPlan(){const p=pl;if(!p)return;const it=p.items;if(!it.length){$('#ares').innerHTML=`<p class="m">${p.prt.length?'Na liście są tylko części plecaka. Włączasz je przyciskami na ekranie Plecak.':'Lista jest pusta.'}</p>`;return}
+ const P=it.filter(i=>i.loc!=='X'),of=l=>it.filter(i=>i.loc===l),vl=l=>sum(of(l),i=>i.vol*i.q),ms=l=>sum(of(l),w);
+ const wat=sum(P,i=>i.ml*i.q)/1000,cal=sum(P,i=>i.kcal*i.q),cont=sum(P.filter(i=>i.loc!=='B'),w);
+ const tare=S.tare.M+['L','R'].filter(has).reduce((t,l)=>t+S.tare[l],0)+(S.parts.S?S.tare.S:0),m=gaps(P).map(esc);
+ if(wat/S.days<S.wg)m.push(`Woda: ${f(wat/S.days)} l na dzień przy celu ${f(S.wg)} l. Na ${f(S.days)} dni brakuje ${f(S.wg*S.days-wat)} l, czyli tyle samo kilogramów. Jeśli po drodze nie ma źródeł wody, dołóż ją.`);
+ if(cal/S.days<S.kg)m.push(`Jedzenie: ${f(cal/S.days,0)} kcal na dzień przy celu ${f(S.kg,0)} kcal.`);
+ if(has('L')&&has('R')&&Math.abs(ms('L')-ms('R'))>300)m.push(`Sakwy różnią się o ${kg(Math.abs(ms('L')-ms('R')))}. Przenieś coś na lżejszą stronę.`);
+ if(p.out.length)m.push('Nie mieści się: '+p.out.map(esc).join(', ')+'. Odchudź listę albo przytrocz to na zewnątrz'+(S.parts.S?'.':', albo dodaj mały plecak.'));
+ if(p.prt.length)m.push('Pominięto: '+p.prt.map(esc).join(', ')+'. Sakwy i mały plecak włączasz przyciskami na ekranie Plecak, a ich masę wpisujesz w Ustawieniach.');
+ if(p.unk.length)m.push('Nie rozpoznano: '+p.unk.map(esc).join(', ')+'. Na razie są w komorze głównej. Po zastosowaniu planu sprawdź masę i miejsce.');
+ const tot=cont+tare,pct=S.body?tot/S.body/10:0;if(pct>30)m.push(`Całość to ${f(pct,0)}% Twojej masy ciała. Na dłuższy marsz to za dużo.`);
+ const card=l=>{const a=of(l);if(!a.length)return'';const c=CAP[l];
+  return`<div class="zc"><div class="row sp"><h3>${LOC[l]}</h3><small>${l==='B'?'poza masą plecaka':l==='X'?'nie mieści się':kg(ms(l))+' · '+f(vl(l))+' z '+c+' l'}</small></div>${c?`<div class="bar"><i style="width:${Math.min(100,vl(l)/c*100)}%"></i></div>`:''}${a.map(i=>`<div class="it">${g(i)}<span class="n"><b>${esc(i.n)}${i.q>1?' × '+f(i.q):''}</b><small>${esc(i.d)}</small></span><span class="w">${w(i)?kg(w(i)):''}</span></div>`).join('')}</div>`};
+ $('#ares').innerHTML=`<div id="astats" style="margin:0 0 14px"><div><b>${f(tot/1000)} kg</b><small>z pustymi częściami</small></div><div><b>${f(wat/S.days)} l</b><small>wody na dzień</small></div><div><b>${f(cal/S.days,0)}</b><small>kcal na dzień</small></div></div>
+<div class="zc"><h3>Braki i wskazania</h3>${m.length?`<ul>${m.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="good" style="margin-top:8px">Podstawowe grupy wyposażenia są, wszystko się mieści.</p>'}
+<ul class="m"><li>Ciężkie rzeczy w komorze głównej ułóż przy plecach, na wysokości łopatek, lekkie i miękkie dalej od pleców.</li>${of('L').some(i=>i.ml)||of('R').some(i=>i.ml)?'<li>Woda jest w sakwach, rozłożona po równo na boki, żeby pić bez zdejmowania plecaka.</li>':''}${of('D').some(i=>i.k==='sleep')?'<li>Nocleg jest na dnie, bo potrzebny jest dopiero na postoju.</li>':''}<li>Rzeczy potrzebne w marszu są w klapie i sakwach${S.parts.S?', a zestaw podręczny w małym plecaku':''}. Klapa ma zostać lekka, bo ciężar nad głową ciągnie do tyłu.</li><li>Pojemności części i objętości rzeczy są szacunkowe.</li></ul></div>
+${[...locs(),'B','X'].map(card).join('')}
+<div class="row"><button class="p" data-a="apply" data-v="0">Zastąp listę tym planem</button><button data-a="apply" data-v="1">Dodaj do obecnej listy</button></div><p class="m" style="margin-top:8px">„Dodaj” rozmieści te rzeczy w miejscu wolnym na obecnej liście. Obie operacje można cofnąć.</p>`}
 const by=id=>S.items.find(i=>i.id===id);
 const A={view:b=>{view=b.dataset.v;render();scrollTo(0,0)},cut:b=>{cut=+b.dataset.v;render()},
  sel:b=>{sel=b.dataset.v;render();if(innerWidth<=900)scrollTo({top:$('#side').getBoundingClientRect().top+scrollY-innerHeight*.5,behavior:'smooth'})},
@@ -225,6 +360,10 @@ const A={view:b=>{view=b.dataset.v;render();scrollTo(0,0)},cut:b=>{cut=+b.datase
  all:b=>act('Spakowane: '+LOC[b.dataset.v],()=>at(b.dataset.v).forEach(i=>i.on=true)),clear:()=>act('Zaznaczenia wyczyszczone',()=>S.items.forEach(i=>i.on=false)),
  undo:()=>{const u=undo.pop();if(u){S=fix(JSON.parse(u));save();$('#toast').hidden=true}},
  mode:b=>{D.close();act(+b.dataset.v===1?'Mały plecak przypięty':'Mały plecak niesiony osobno',()=>S.parts.S=+b.dataset.v)},
+ plan:()=>{S.auto=$('#at').value;local();pl=mk(S.auto,0);showPlan();if(innerWidth<=900)$('#ares').scrollIntoView({behavior:'smooth'})},
+ mine:()=>{$('#at').value=live().map(i=>`${i.q>1?i.q+' ':''}${i.n}${i.g?' '+i.g+' g':''}`).join('\n');S.auto=$('#at').value;local()},
+ apply:b=>{const add=b.dataset.v==='1',p=mk($('#at').value,add);if(!p.items.length)return toast('Lista jest pusta.');
+  act(add?'Dodano rzeczy: '+p.items.length:'Lista zastąpiona planem AUTO',()=>{S.auto=$('#at').value;S.items=add?[...S.items,...p.items]:p.items});pl=null;$('#ares').innerHTML='<p class="m">Plan zastosowany.</p>';view='list';render();scrollTo(0,0)},
  print:()=>{if(window.claude)saveFile('Plecak-72H-lista-do-druku.html',paper(),'text/html');else print()},ics,
  export:()=>saveFile('Plecak-72H-kopia.json',JSON.stringify(S,null,1),'application/json'),import:()=>$('#file').click(),
  reset:()=>{D.close();act('Przywrócono listę startową',()=>{const t={tare:S.tare,body:S.body,wg:S.wg,kg:S.kg,days:S.days};S={...fresh(),...t}})}};
@@ -238,10 +377,11 @@ document.addEventListener('change',async e=>{const t=e.target,i=t.dataset.id&&by
  else if(t.id==='fx')$('#fxd').hidden=!t.checked;
  else if(t.id==='file'){try{const o=fix(JSON.parse(await t.files[0].text()));if(!o)throw 0;D.close();act('Kopia wczytana',()=>S=o)}catch{toast('To nie jest kopia zestawu Plecak 72H.')}}});
 $('#q').addEventListener('input',lists);
+$('#at').value=S.auto;$('#at').addEventListener('input',e=>{S.auto=e.target.value;local()});
 D.addEventListener('submit',e=>{e.preventDefault();const F=e.target,d=new FormData(F),k=F.dataset.f;D.close();
  if(k==='item'){const v=d.getAll('fv').join(''),old=by(F.dataset.id),on2=d.getAll('fs').map(Number),nm=old?old.sub.filter((u,x)=>on2.includes(x)).map(u=>u.n):[];
   const o={n:d.get('fn').trim()||'Bez nazwy',d:d.get('fd').trim(),g:num(d.get('fg')),q:Math.max(1,Math.round(num(d.get('fq'),1))),loc:d.get('fl'),px:d.get('fx')?1:0,exp:d.get('fx')?d.get('fe'):'',ml:num(d.get('fm')),kcal:num(d.get('fk')),v:v.length===3?'':v,sub:d.get('ft').split('\n').map(s=>s.trim()).filter(Boolean).map(n=>({n,on:nm.includes(n)}))};
-  act(old?'Zapisano: '+o.n:'Dodano: '+o.n,()=>{if(old){if(o.loc!==old.loc&&o.loc!=='X')old.home=o.loc==='S'?old.home:o.loc;Object.assign(old,o)}else S.items.push({id:'n'+Date.now().toString(36),home:o.loc==='S'||o.loc==='X'?'G':o.loc,ic:o.ml?1:o.kcal?0:'box',h:0,k:'',on:false,...o})})}
+  act(old?'Zapisano: '+o.n:'Dodano: '+o.n,()=>{if(old){if(o.loc!==old.loc&&o.loc!=='X')old.home=o.loc==='S'?old.home:o.loc;Object.assign(old,o)}else S.items.push(fill({id:'n'+Date.now().toString(36),home:o.loc==='S'||o.loc==='X'?'G':o.loc,ic:o.ml?1:o.kcal?0:'box',h:0,k:'',on:false,...o}))})}
  if(k==='addS')act('Mały plecak dodany',()=>{S.parts.S=+d.get('m');if(d.get('h'))S.items.forEach(i=>{if(i.h&&i.loc!=='B'&&i.loc!=='X')i.loc='S'});sel='S'});
  if(k==='off'){const l=F.dataset.l,t=d.get('t');act(l==='S'?'Mały plecak odłożony':LOC[l]+' odpięta',()=>{S.items.forEach(i=>{if(i.loc===l)i.loc=t==='home'?(has(i.home)&&i.home!==l?i.home:'G'):t||'G'});S.parts[l]=0;sel=LOC[t]&&t!=='X'?t:'G'})}
  if(k==='set')act('Ustawienia zapisane',()=>{S.days=Math.max(1,num(d.get('sd'),3));S.body=num(d.get('sb'));S.wg=num(d.get('sw'));S.kg=num(d.get('sk'));for(const x of'MLRS')S.tare[x]=num(d.get('t'+x))})});
