@@ -70,8 +70,8 @@ aside{background:var(--pan);border-radius:18px;padding:20px}
 @media(max-width:520px){#stage{margin-inline:-16px;border-radius:0;height:clamp(460px,74vh,640px)}#parts button{padding:8px 9px;font-size:14px}}
 </style>
 <main id="pack"><section>
-<div class="row sp"><div><h1>Zasobnik 987B/MON</h1></div><div class="seg" role="group" aria-label="Widok"><button data-a="cut" data-v="0">Przód</button><button data-a="cut" data-v="1">Przekrój</button></div></div>
-<div id="stats"></div><div id="stage"><div id="kit"></div><div class="hud tl" id="h1"></div><div class="hud tr" id="h2"></div><div class="hud bl" id="h3"></div><div class="hud br" id="h4"></div><div id="xh" hidden><i class="xv"></i><i class="xh"></i><b></b></div></div><p class="m" style="margin-top:8px">Przeciągnij sakwę, mały plecak albo pokrowiec na plecak, żeby go założyć, a z plecaka na bok, żeby zdjąć. Rzeczy przeciągasz tak samo: na telefonie chwyć za ikonę albo przytrzymaj nazwę. Stuknięcie w część pokazuje ją w panelu z przyciskiem Przypnij lub Zdejmij. Dwuklik otwiera zawartość albo szczegóły.</p></section><div class="col"><aside id="side"></aside><aside id="stg" data-drop="X"></aside></div></main>
+<div class="row sp ttl"><h1>Zasobnik 987B/MON</h1><div id="stats"></div><div class="seg" role="group" aria-label="Widok"><button data-a="cut" data-v="0">Przód</button><button data-a="cut" data-v="1">Przekrój</button></div></div>
+<div id="stage" title="Przeciągnij sakwę, mały plecak albo pokrowiec na plecak, żeby go założyć, a z plecaka na bok, żeby zdjąć. Rzeczy przeciągasz tak samo: na telefonie chwyć za ikonę albo przytrzymaj nazwę. Stuknięcie w część pokazuje ją w panelu z przyciskiem Przypnij lub Zdejmij. Dwuklik otwiera zawartość albo szczegóły."><div id="kit"></div><div class="hud tl" id="h1"></div><div class="hud tr" id="h2"></div><div class="hud bl" id="h3"></div><div class="hud br" id="h4"></div><div id="xh" hidden><i class="xv"></i><i class="xh"></i><b></b></div></div></section><div class="col t-stg" id="col"><div class="tabs seg" role="tablist"><button data-a="ptab" data-v="side" id="tb1"></button><button data-a="ptab" data-v="stg" data-drop="X" id="tb2"></button></div><aside id="side"></aside><aside id="stg" data-drop="X"></aside></div></main>
 
 <style>
 .tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin:16px 0}
@@ -232,6 +232,26 @@ dialog h2{font-size:15px}dialog form{gap:8px;margin-top:8px}.cg,fieldset{gap:8px
 dialog .f input,dialog .f select,dialog .f textarea{font-size:13px;min-height:32px;padding:4px 8px}dialog button{min-height:32px;font-size:12px;padding:3px 10px}
 dialog .f small,dialog small,dialog .m,dialog p{font-size:11.5px}dialog .opt{padding:6px 8px;font-size:13px}.chk{font-size:12.5px}.chk label{min-height:28px}
 dialog .it .n b{font-size:12.5px}dialog .it .g{width:30px}dialog .big{font-size:20px}dialog .sim{height:160px}.ins{grid-template-columns:240px minmax(0,1fr)}
+/* Ekran Plecak na jednym ekranie: scena zawsze widoczna, listy przewijają się w swoich panelach. Telefon: zakładki. */
+body.pk{height:100dvh;overflow:hidden;padding-bottom:0!important}
+body.pk #pack{align-items:stretch;height:calc(100dvh - var(--hh,48px));padding:8px 16px;grid-template-rows:minmax(0,1fr);gap:12px 16px;overflow:hidden}
+body.pk #pack>section{display:flex;flex-direction:column;min-height:0}.ttl{gap:6px 18px;flex-wrap:wrap}.ttl #stats{margin:0;flex:1}.ttl .seg button{min-height:30px;padding:2px 10px}
+body.pk #stage{height:auto;flex:1;min-height:0;margin-top:6px}
+body.pk .col{grid-template-rows:minmax(0,1fr) minmax(0,1fr);min-height:0;gap:12px}
+body.pk .col aside{display:flex;flex-direction:column;min-height:0;overflow:hidden}body.pk .col .lst{flex:1;min-height:0;overflow:auto;max-height:none}
+body.pk.hasbar .col .lst{padding-bottom:64px}.tabs{display:none}
+@media(max-width:900px){body.pk #pack{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,46fr) minmax(0,54fr);padding:4px 8px 6px;gap:6px}
+ body.pk .col{grid-template-rows:auto minmax(0,1fr);gap:6px}.tabs{display:flex}.tabs button{flex:1;min-height:32px;font:11px "Share Tech Mono",monospace;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tabs button[aria-pressed=true]{background:var(--hi);color:var(--hud)}.col.t-side #stg,.col.t-stg #side{display:none}body.pk .col aside{padding:8px 10px}body.pk aside .ph,body.pk aside .tip{display:none}body.pk aside .acts{margin:6px 0!important;gap:6px}
+ body.pk aside button{min-height:32px;font-size:12px;padding:2px 8px}body.pk aside .qa input{min-height:34px}body.pk aside .bar{margin:4px 0}.ttl{gap:2px 12px}.ttl #stats{gap:2px 12px;flex-wrap:nowrap}}
+@media(max-width:520px){header{flex-wrap:nowrap}header b{display:none}nav{order:0;width:auto;flex:1}nav button{min-height:42px}#set{margin-top:0}
+ body.pk #pack h1{display:none}body.pk #stage{margin:4px 0 0;border-radius:6px}.ttl #stats b{font-size:15px}.ttl #stats small{font-size:9px}}
+[hidden]{display:none!important}
+/* Czytelność okien: jaśniejsze podpisy pól, wyraźne ramki i tło pól. */
+dialog{background:#121811}dialog .f{font-size:11px;color:#cfe9b4;letter-spacing:.05em}legend{color:#cfe9b4}
+dialog .f input,dialog .f select,dialog .f textarea,dialog .dims input{background:#070906;border:1px solid #56684a;color:#f4f7ee}
+dialog input::placeholder,dialog textarea::placeholder{color:#7f8c72}dialog .chk,dialog .opt{color:#f4f7ee}dialog select option{background:#121811;color:#f4f7ee}
+@media(pointer:coarse){dialog .f{font-size:12px}}
 @media(pointer:coarse){dialog .f input,dialog .f select{font-size:15px;min-height:36px}dialog button{min-height:36px;font-size:13px}}
 </style>
 <dialog id="dlg" aria-label="Okno"></dialog><div id="selbar" role="toolbar" aria-label="Zaznaczone rzeczy" hidden></div><datalist id="catl"></datalist><div id="toast" role="status" hidden><span></span><button data-a="undo">Cofnij</button></div>
@@ -472,7 +492,7 @@ function stage(){
 const chosen=new Set();
 function bar(){for(const id of chosen)if(!by(id))chosen.delete(id);const b=$('#selbar'),n=chosen.size;b.hidden=!n;document.body.classList.toggle('hasbar',!!n);if(!n)return;
  b.innerHTML=`<b>Zaznaczone: ${n}</b><span class="m hint2">Przeciągnij albo dotknij część plecaka</span><select data-c="mvto" aria-label="Przenieś zaznaczone"><option value="">Przenieś do…</option>${['K','G','L','R','D','S','B','X'].map(l=>`<option value="${l}">${LOC[l]}</option>`).join('')}</select><button data-a="selpk">Spakowane</button><button data-a="seldel" class="warn">Usuń</button><button data-a="selnone">Odznacz</button>`}
-let flash=new Set(),ft;
+let flash=new Set(),ft,ptab='stg';
 function moveTo(ids,l){const a=ids.map(by).filter(Boolean);if(!a.length||!LOC[l])return;flash=new Set(ids);clearTimeout(ft);ft=setTimeout(()=>{flash=new Set();$$('.it.fl').forEach(r=>r.classList.remove('fl'))},1400);
  act(`${a.length>1?'Przeniesiono rzeczy: '+a.length:'Przeniesiono: '+a[0].n} → ${LOC[l]}`,()=>a.forEach(i=>{i.loc=l;if('KGDLR'.includes(l))i.home=l}));chosen.clear();bar();
  if(CAP[l]&&lv(l)>CAP[l])toast(over(l)+' Część rzeczy może się nie zmieścić.',1)}
@@ -577,7 +597,7 @@ function quick(txt,l){const p=mk(txt,1);if(p.no.length)toast('Zostaw w domu: '+p
  act('Dodano: '+p.items.map(i=>i.n).join(', '),()=>p.items.forEach(i=>{i.home=i.loc==='X'||i.loc==='B'?i.home:i.loc;i.loc=l;delete i.li;S.items.push(fill(i))}));
  setTimeout(()=>$(`form[data-f=qa][data-l="${l}"] input`)?.focus(),0)}
 
-const VER='20261227.1549'; // build.py wpisuje datę i skrót wersji
+const VER='20261227.1647'; // build.py wpisuje datę i skrót wersji
 // Podgląd zdarzeń dotyku: adres z ?dbg pokazuje ostatnie zdarzenia i błędy (diagnoza na telefonie).
 if(/[?&]dbg/.test(location.search)){const L=[],box=document.createElement('pre');box.style.cssText='position:fixed;left:4px;bottom:4px;z-index:99;max-width:96vw;margin:0;padding:6px;font:10px/1.3 monospace;background:#000c;color:#9be564;pointer-events:none;white-space:pre-wrap';document.body.append(box);
  const lg=t=>{L.push(new Date().toLocaleTimeString('pl-PL')+' '+t);L.splice(0,L.length-14);box.textContent='v '+VER+'\n'+L.join('\n')};
@@ -609,9 +629,11 @@ function render(){
  $('#stats').innerHTML=`<div><b>${f(tot/1000)} kg</b><small>${sep()?'duży plecak':'masa z planu'}</small></div>${sep()?`<div><b>${f(sep()/1000)} kg</b><small>mały plecak osobno</small></div>`:''}<div><b class="${wat<H2O(S,P).carry-.05?'warn':''}">${f(wat)} z ${f(H2O(S,P).carry)} l</b><small>wody</small></div><div><b>${f(cal/S.days,0)}</b><small>kcal na dzień</small></div>${pct?`<div><b class="${pct>30?'warn':''}">${f(pct,0)}%</b><small>masy ciała</small></div>`:''}`;
  const a=at(sel);
  const off=sel in S.parts&&(sel==='S'?!S.parts.S:!has(sel)),xs=at('X');$('#side').dataset.drop=sel;
- $('#side').innerHTML=`<div class="row sp"><h2>${LOC[sel]}</h2><b>${kg(lw(sel))}</b></div>${sel in S.parts?`<div class="row" style="margin-top:8px">${off?`<span class="warn" style="flex:1">Leży obok plecaka, nie jest zabrana.</span><button class="p" data-a="dock" data-v="${sel}" data-m="1">Przypnij do plecaka</button>`:`<span class="m" style="flex:1">${sel==='S'&&S.parts.S===2?'Niesiony osobno.':'Na plecaku.'}</span><button data-a="dock" data-v="${sel}" data-m="0">Zdejmij, połóż obok</button>`}</div>`:''}<p class="m" style="margin:8px 0 4px">${TIP[sel]}</p><p class="m ${lv(sel)>CAP[sel]?'warn':''}" style="margin-bottom:14px">Zajęte ok. ${f(lv(sel))} z ${CAP[sel]} l</p>${qa(sel)}<div style="margin-top:8px">${a.map(row).join('')||'<p class="m">Pusto. Przeciągnij tu rzeczy albo dodaj nową.</p>'}</div><div class="bar"><i style="width:${a.length?a.filter(i=>i.on).length/a.length*100:0}%"></i></div><div class="row sp" style="flex-wrap:wrap;gap:8px"><small>Spakowane ${a.filter(i=>i.on).length} z ${a.length}</small><span class="row" style="flex-wrap:wrap">${a.length?`<button data-a="selall" data-v="${sel}">Zaznacz wszystko</button>`:''}<button data-a="inside" data-v="${sel}">Szczegóły</button><button data-a="add" data-v="${sel}">Nowa rzecz</button></span></div>`;
- $('#stg').innerHTML=`<div class="row sp"><h2>Poza plecakiem</h2><b>${kg(lw('X'))}</b></div><p class="m" style="margin:6px 0 10px">${xs.length?'Przeciągnij rzeczy na plecak albo zaznacz kilka i dotknij część plecaka.':'Tu odkładasz rzeczy wyjęte z plecaka.'}</p>${qa('X')}${xs.length?`<div class="row" style="margin:10px 0;flex-wrap:wrap"><button data-a="selall" data-v="X">Zaznacz wszystko</button><button class="p" data-a="autox">Rozmieść automatycznie</button></div>`:''}<div class="lst">${xs.map(row).join('')}</div>`;
+ $('#side').innerHTML=`<div class="row sp ph"><h2>${LOC[sel]}</h2><b>${kg(lw(sel))}</b></div>${sel in S.parts?`<div class="row" style="margin-top:8px">${off?`<span class="warn" style="flex:1">Leży obok plecaka, nie jest zabrana.</span><button class="p" data-a="dock" data-v="${sel}" data-m="1">Przypnij do plecaka</button>`:`<span class="m" style="flex:1">${sel==='S'&&S.parts.S===2?'Niesiony osobno.':'Na plecaku.'}</span><button data-a="dock" data-v="${sel}" data-m="0">Zdejmij, połóż obok</button>`}</div>`:''}<p class="m tip" style="margin:8px 0 4px">${TIP[sel]}</p><p class="m ${lv(sel)>CAP[sel]?'warn':''}" style="margin-bottom:14px">Zajęte ok. ${f(lv(sel))} z ${CAP[sel]} l</p>${qa(sel)}<div class="lst" style="margin-top:8px">${a.map(row).join('')||'<p class="m">Pusto. Przeciągnij tu rzeczy albo dodaj nową.</p>'}</div><div class="bar"><i style="width:${a.length?a.filter(i=>i.on).length/a.length*100:0}%"></i></div><div class="row sp" style="flex-wrap:wrap;gap:8px"><small>Spakowane ${a.filter(i=>i.on).length} z ${a.length}</small><span class="row" style="flex-wrap:wrap">${a.length?`<button data-a="selall" data-v="${sel}">Zaznacz wszystko</button>`:''}<button data-a="inside" data-v="${sel}">Szczegóły</button><button data-a="add" data-v="${sel}">Nowa rzecz</button></span></div>`;
+ $('#stg').innerHTML=`<div class="row sp ph"><h2>Poza plecakiem</h2><b>${kg(lw('X'))}</b></div><p class="m tip" style="margin:6px 0 10px">${xs.length?'Przeciągnij rzeczy na plecak albo zaznacz kilka i dotknij część plecaka.':'Tu odkładasz rzeczy wyjęte z plecaka.'}</p>${qa('X')}${xs.length?`<div class="row acts" style="margin:10px 0;flex-wrap:wrap"><button data-a="selall" data-v="X">Zaznacz wszystko</button><button class="p" data-a="autox">Rozmieść automatycznie</button></div>`:''}<div class="lst">${xs.map(row).join('')}</div>`;
  stage();bar();hud(P,wat,tot,pct);
+ document.body.classList.toggle('pk',view==='pack');$('#col').className='col t-'+ptab;$('#tb1').dataset.drop=sel;$('#tb1').setAttribute('aria-pressed',ptab==='side');$('#tb2').setAttribute('aria-pressed',ptab==='stg');
+ $('#tb1').textContent=`${LOC[sel]} · ${kg(lw(sel))}`;$('#tb2').textContent=`Poza plecakiem · ${at('X').length}`;
  const dn=pk.filter(i=>i.on);
  $('#prog').innerHTML=`<div class="bar" style="margin-top:16px"><i style="width:${pk.length?dn.length/pk.length*100:0}%"></i></div><p class="m">Spakowane ${dn.length} z ${pk.length}, ${f(sum(dn,w)/1000)} z ${f(sum(pk,w)/1000)} kg zawartości. Przy sobie ${at('B').filter(i=>i.on).length} z ${at('B').length}.</p>`;
  $('#var').innerHTML=Object.entries(VAR).map(([k,n])=>`<option value="${k}" ${k===S.vr?'selected':''}>${n}</option>`).join('');
@@ -718,7 +740,8 @@ ${[...locs(),'B','X'].map(card).join('')}
 const by=id=>S.items.find(i=>i.id===id);
 const A={view:b=>{view=b.dataset.v;render();scrollTo(0,0)},cut:b=>{cut=+b.dataset.v;render()},
  sel:b=>{if(Date.now()-noClk<350)return;const v=b.dataset.v,t=Date.now();if(tap.v===v&&t-tap.t<450){tap={};return inside(v)}tap={v,t};
-  if(chosen.size){sel=v;return moveTo([...chosen],v)}sel=v;render();if(innerWidth<=900)setTimeout(()=>{if(tap.t===t&&view==='pack')scrollTo({top:$('#side').getBoundingClientRect().top+scrollY-innerHeight*.5,behavior:'smooth'})},460)},
+  sel=v;ptab='side';if(chosen.size)return moveTo([...chosen],v);render()},
+ ptab:b=>{ptab=b.dataset.v;render()},
  it:b=>{if(Date.now()-noClk<350)return;const id=b.dataset.id,t=Date.now(),tg=()=>{chosen.has(id)?chosen.delete(id):chosen.add(id);$$(`.it[data-it="${CSS.escape(id)}"]`).forEach(r=>r.classList.toggle('sel',chosen.has(id)));bar()};
   tg();if(tap.v==='i'+id&&t-tap.t<450){tap={};return edit(by(id))}tap={v:'i'+id,t}},
  selall:b=>{const ids=at(b.dataset.v).map(i=>i.id),all=ids.every(id=>chosen.has(id));ids.forEach(id=>all?chosen.delete(id):chosen.add(id));render()},
@@ -769,6 +792,7 @@ D.addEventListener('submit',e=>{e.preventDefault();const F=e.target,d=new FormDa
   if(e.submitter?.name==='next')setTimeout(()=>scan(l),50)}
  if(k==='cov'){const c=+d.get('c');act(['Pokrowiec zdjęty','Pokrowiec założony','Pokrowiec schowany w komorze głównej'][c],()=>S.parts.C=c)}});
 const ro=new ResizeObserver(()=>view==='pack'&&stage());ro.observe($('#stage'));
+new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',$('header').offsetHeight+'px')).observe($('header'));
 const h=window.claude?.hot;h?.snapshot?.(()=>({view,cut,sel}));const start=d=>{if(d?.view){view=d.view;cut=d.cut;sel=d.sel}render()};
 render();if(h?.ready)h.ready(start);else if(h?.data)start(h.data);
 if(window.claude?.use)claude.use('db').then(db=>{if(!db)return;ref=db.doc('kit/main');ref.onSnapshot(s=>{if(s.metadata.fromCache||s.metadata.hasPendingWrites)return;
