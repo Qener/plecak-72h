@@ -261,8 +261,8 @@ dialog input::placeholder,dialog textarea::placeholder{color:#7f8c72}dialog .chk
  body.pk .ttl .seg{background:#0d110cd0;padding:2px}body.pk .ttl .seg button{min-height:28px;font:11px "Share Tech Mono",monospace;text-transform:uppercase;padding:2px 8px}
  .hud.tl{top:12px;left:10px;font-size:11px;background:#0d110cb0;padding:3px 8px;border:1px solid #9be56433}.hud.tr,.hud.bl,.hud.br{display:none}
  body.pk .col{position:absolute;left:6px;right:6px;bottom:6px;z-index:6;display:flex;flex-direction:column;gap:0;background:#0d110cec;border:1px solid #9be5644d;border-radius:10px;box-shadow:0 -4px 24px #000c;backdrop-filter:blur(6px);overflow:hidden}
- body.pk .col.open{height:44%}body.pk .col:not(.open) aside{display:none!important}
- body.pk .col aside{flex:1;border:0;border-radius:0;background:none;padding:6px 8px}body.pk .col aside::before{display:none}
+ body.pk .col.open{max-height:46%}body.pk .col aside{flex:1 1 auto}body.pk .col:not(.open) aside{display:none!important}
+ body.pk .col aside{flex:1 1 auto;min-height:0;border:0;border-radius:0;background:none;padding:6px 8px}body.pk .col aside::before{display:none}
  .tabs{display:flex;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:3px;background:none}.tabs button{min-height:34px}
  .tabs .shv{flex:none;width:38px}.tabs .shv::before{content:'▾'}.col:not(.open) .tabs .shv::before{content:'▴'}.col:not(.open) .tabs{border-bottom:0}
  body.pk aside .ft,body.pk aside .tip{display:none!important}body.pk .col .lst{margin-top:4px!important}
@@ -292,6 +292,8 @@ nav button,.hud,#stats small,.z>.lb,.f,legend,#toast,.tabs button,.slot span{let
  #kit .z[aria-pressed=true]>.lb,#kit .dp[aria-pressed=true] .lb{font-size:11.5px;padding:2px 8px}
  #selbar button,#selbar select{min-height:38px;font-size:13px}body.pk #toast{font-size:12.5px}#toast button,body.pk #toast button{min-height:36px;font-size:12.5px}
  dialog .f{letter-spacing:.03em}dialog button{min-height:40px}#cards .big{font-size:24px}#cards section{padding:14px}h1{font-size:22px}}
+@media(pointer:coarse){body.pk aside .acts{flex-wrap:nowrap!important}body.pk aside .acts button{flex:1;min-height:36px;font-size:12.5px;text-transform:none;letter-spacing:0;box-shadow:none;padding:2px 6px;white-space:nowrap}
+ body.pk aside .acts button.p{background:none;color:var(--or);border-color:var(--or)}}
 @media(pointer:coarse) and (max-height:700px){dialog .f input,dialog .f select{min-height:34px!important;font-size:14px}dialog button{min-height:36px}dialog .subs{max-height:9dvh}dialog form,dialog .cg{gap:4px}dialog .f{font-size:10.5px}.chk label{min-height:30px}}
 </style>
 <dialog id="dlg" aria-label="Okno"></dialog><div id="selbar" role="toolbar" aria-label="Zaznaczone rzeczy" hidden></div><datalist id="catl"></datalist><div id="toast" role="status" hidden><span></span><button data-a="undo">Cofnij</button></div>
@@ -639,7 +641,7 @@ function quick(txt,l){const p=mk(txt,1);if(p.no.length)toast('Zostaw w domu: '+p
  act('Dodano: '+p.items.map(i=>i.n).join(', '),()=>p.items.forEach(i=>{i.home=i.loc==='X'||i.loc==='B'?i.home:i.loc;i.loc=l;delete i.li;S.items.push(fill(i))}));
  setTimeout(()=>$(`form[data-f=qa][data-l="${l}"] input`)?.focus(),0)}
 
-const VER='20261227.1712'; // build.py wpisuje datę i skrót wersji
+const VER='20261227.1716'; // build.py wpisuje datę i skrót wersji
 // Podgląd zdarzeń dotyku: adres z ?dbg pokazuje ostatnie zdarzenia i błędy (diagnoza na telefonie).
 if(/[?&]dbg/.test(location.search)){const L=[],box=document.createElement('pre');box.style.cssText='position:fixed;left:4px;bottom:4px;z-index:99;max-width:96vw;margin:0;padding:6px;font:10px/1.3 monospace;background:#000c;color:#9be564;pointer-events:none;white-space:pre-wrap';document.body.append(box);
  const lg=t=>{L.push(new Date().toLocaleTimeString('pl-PL')+' '+t);L.splice(0,L.length-14);box.textContent='v '+VER+'\n'+L.join('\n')};
